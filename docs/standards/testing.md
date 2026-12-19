@@ -11,7 +11,7 @@ folder.
 |---|---|---|---|
 | Backend unit | `apps/api/src/divimart/modules/<name>/tests/test_<area>.py` | pytest + pytest-asyncio | nothing; pure domain and service logic |
 | Backend integration and contract | `apps/api/tests/test_<area>.py` | pytest + testcontainers | Docker (a throwaway Postgres per run) |
-| Web unit | `apps/web/src/**/<module>.test.ts(x)` or `apps/web/tests/unit/**` (pick one when scaffolding, then keep it) | Vitest | nothing |
+| Web unit | `apps/web/tests/unit/**/<module>.test.ts(x)`, mirroring `src/` | Vitest | nothing |
 | End to end | `apps/web/tests/e2e/<area>.test.ts` | Playwright, mobile viewport | running web + API + a throwaway database it may wipe |
 
 Screenshots and debug artefacts go to a gitignored `temp/` folder, cleared before a commit.

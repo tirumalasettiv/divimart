@@ -29,5 +29,5 @@ The editable sources are the Claude Docs linked in each file under `docs/`; the 
 ## Working rules
 
 - As each task is built and tested, mark it Complete, Partially complete or Open in the implementation plan (Claude Doc and `docs/implementation-plan.md`).
-- Coding standards live in `docs/standards/`.
+- Coding standards live in `docs/standards/`; technical decisions are recorded one per file in `docs/adr/`.
 - Ask before destructive actions (dropping tables, force-push, production changes).

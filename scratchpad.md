@@ -8,7 +8,8 @@ Working notes, in-progress state and next steps. Durable decisions go in `MEMORY
 - Repo holds the source-of-truth docs (exported from Claude Docs), coding standards and design previews:
   - `docs/architecture.md`, `docs/implementation-plan.md`, `docs/test-cases.md`
   - `docs/standards/` and `.editorconfig`
-  - `design/` (customer app previews; D-Mix is the working direction)
+  - `docs/adr/` (owner's technical decisions)
+  - `docs/design/` (customer app previews; D-Mix is the working direction)
 - Task status in `docs/implementation-plan.md`: every task is Open.
 
 ## Known gaps
