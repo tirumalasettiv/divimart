@@ -14,7 +14,6 @@ Working notes, in-progress state and next steps. Durable decisions go in `MEMORY
 ## Known gaps
 
 - Nizampatnam's pincode (522314) and Nagayalanka's (521120) are placeholders to confirm before the pilot.
-- Actor FK naming (`collected_by` vs `collected_by_id`) still open in the standards.
 
 ## Next steps
 

@@ -72,5 +72,5 @@ Source: the Invora repository at commit `7802cf7` (read-only). Files read: root 
   decision (2026-12-13) is English first with a Telugu toggle hidden until ready.
 - The architecture's admin module still mentions a "COD cap" setting; the project instructions say
   there is no COD amount limit.
-- The architecture's schema names some actor columns without `_id` (`collected_by`,
-  `requested_by`). `naming.md` asks for `collected_by_id`; pick one before the first migration.
+- Resolved 2026-12-19: actor columns in the architecture's schema now end in `_id`
+  (`collected_by_id`, `requested_by_id`, `received_by_id`), matching `naming.md`.
