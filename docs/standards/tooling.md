@@ -9,7 +9,7 @@ at the repo root.
 ```toml
 [tool.ruff]
 line-length = 100
-target-version = "py313"   # match requires-python; see invora-differences.md on 3.12 vs 3.13
+target-version = "py313"   # Python 3.13 decided 2026-12-19; set requires-python = ">=3.13"
 src = ["src"]
 
 [tool.ruff.format]
@@ -39,7 +39,13 @@ warn_redundant_casts = true
 asyncio_mode = "auto"
 ```
 
-Package manager: **uv** (`uv sync --locked`, `uv run …`), with `uv.lock` committed.
+Package manager: **uv** (`uv sync --locked`, `uv run …`), with `uv.lock` committed. Pin the
+version in `.python-version` (`3.13`).
+
+## Node
+
+Node 24 LTS (decided 2026-12-19), pinned in `.nvmrc` (`24`) and `"engines": { "node": ">=24" }`,
+with pnpm pinned through `packageManager` in the root `package.json`.
 
 ## TypeScript (`apps/web/tsconfig.json`)
 

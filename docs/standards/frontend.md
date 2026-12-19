@@ -28,6 +28,10 @@ rules on PWA, offline, i18n and phone viewports are DiviMart additions.
 
 ## Data fetching
 
+DiviMart has no BFF (decided 2026-12-19): the browser may call the FastAPI API directly through the
+generated client, which the offline rider queue depends on. Server rendering is still the default
+for reads.
+
 - Reads happen in `page.tsx` (a Server Component) through the generated client wherever the page
   can render on the server. Client-side calls are for interactive flows that need them (cart
   updates, rider actions, offline queue replay) and also go through the generated client, never a

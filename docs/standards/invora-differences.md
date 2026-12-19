@@ -22,7 +22,7 @@ Source: the Invora repository at commit `7802cf7` (read-only). Files read: root 
 
 | Area | Invora | DiviMart (from architecture/project instructions) | What the standards say |
 |---|---|---|---|
-| Browser ↔ API | **BFF only**: the browser never calls Python; Next.js Server Components and server actions call FastAPI over a private network; no CORS | Browser holds a Bearer access token, refresh token in a cookie scoped to `/api/v1/auth`; rider view queues actions offline in IndexedDB and replays them | Server-rendered reads by default, but client calls through the generated client are allowed. **Open decision, see below.** |
+| Browser ↔ API | **BFF only**: the browser never calls Python; Next.js Server Components and server actions call FastAPI over a private network; no CORS | Browser holds a Bearer access token, refresh token in a cookie scoped to `/api/v1/auth`; rider view queues actions offline in IndexedDB and replays them | Server-rendered reads by default, client calls through the generated client allowed. **Decided: direct calls, see below.** |
 | Backend layout | Layered by kind: `routers/`, `services/`, `domain/`, `integrations/` | Layered by module: `modules/<name>/{router,schemas,models,service,repository,tasks}.py` | Invora's "who owns what" rules kept, mapped onto per-module files. Cross-module access only via `service.py`. |
 | API versioning | None (internal API; generated SDK catches breaks) | `/api/v1` | Versioned. |
 | Error shape | FastAPI `{"detail": "<sentence>"}` | RFC 9457 problem+json with stable `code`, localized `title` | problem+json. Invora's "full sentence, shown verbatim" rule kept for `title`. |
@@ -34,7 +34,7 @@ Source: the Invora repository at commit `7802cf7` (read-only). Files read: root 
 | Formatter (web) | ESLint only | ESLint + Prettier | Both. |
 | Auth | Microsoft Entra; web app is the OAuth client; encrypted session cookies | Own auth: mobile number + password (Argon2id), SMS OTP, short-lived JWT + rotating refresh | Invora's sign-in rules dropped entirely. Kept only the "dev bypass refused in prod" guard. |
 | Cloud | Azure Container Apps, Azure Postgres, Blob | AWS ap-south-1, RDS, S3 | Azure specifics dropped. |
-| Runtimes | Python 3.13, Node 24 | Architecture says Python 3.12, Node 22 | Configs in `tooling.md` assume 3.13 / Node 24. **Open decision, see below.** |
+| Runtimes | Python 3.13, Node 24 | Architecture says Python 3.12, Node 22 | **Decided: Python 3.13 / Node 24**, see below. |
 
 ## Invora-specific rules dropped
 
@@ -57,16 +57,14 @@ Source: the Invora repository at commit `7802cf7` (read-only). Files read: root 
   organizes instructions for Claude Code, not coding standards. `tooling.md` suggests mirroring the
   `settings.json` deny/ask idea once DiviMart has a `CLAUDE.md`.
 
-## Open decisions for the owner
+## Owner decisions (2026-12-19)
 
-1. **BFF or direct API calls from the browser.** Invora's BFF keeps tokens out of the browser and
-   needs no CORS; DiviMart's architecture already assumes direct calls (Bearer token, refresh cookie
-   on `/api/v1/auth`, offline rider queue). Recommendation: keep the architecture's direct model,
-   because the offline rider queue needs to replay to the API from the device, and keep the access
-   token in memory only. If you'd rather have the BFF, the architecture's auth section changes.
-2. **Runtime versions.** Node 22 leaves active LTS support and reaches end of life in April 2027,
-   close to DiviMart's launch; Node 24 is the current LTS. Recommendation: Python 3.13 and Node 24,
-   as Invora uses, and update the architecture doc's tooling line to match.
+1. **Direct API calls from the browser, no BFF.** The owner asked for whatever suits DiviMart best.
+   The architecture's direct model is kept, because the offline rider queue has to replay to the API
+   from the device. Invora's BFF rule is not adopted. The access token stays in memory only and the
+   refresh token stays in the `HttpOnly` cookie on `/api/v1/auth`.
+2. **Python 3.13 and Node 24 (LTS)**, as Invora uses, instead of the architecture's 3.12 and
+   Node 22. `docs/architecture.md`'s tooling line needs updating to match.
 
 ## Inconsistencies noticed in DiviMart's own docs (not from Invora)
 
