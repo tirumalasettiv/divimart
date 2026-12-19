@@ -1,6 +1,7 @@
 from fastapi import APIRouter, FastAPI
 
 from divimart.core import health
+from divimart.core.access_log import AccessLogMiddleware
 from divimart.core.config import Settings, get_settings
 from divimart.core.logging import configure_logging
 
@@ -17,6 +18,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         docs_url=f"{API_PREFIX}/docs",
         redoc_url=None,
     )
+    app.add_middleware(AccessLogMiddleware)
     api = APIRouter(prefix=API_PREFIX)
     api.include_router(health.router)
     app.include_router(api)
