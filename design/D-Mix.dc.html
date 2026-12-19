@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DiviMart, Mix</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#9E1F1A}a:hover{color:#7A1512}
+.d-scroll::-webkit-scrollbar{display:none}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #FFF8EA; color: #1E1410; font-family: 'Inter', 'Noto Sans Telugu', system-ui, sans-serif; position: relative">
+
+<sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+<div style="flex: 1; display: flex; flex-direction: column; padding: 22px 24px 24px; gap: 0">
+  <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 12px; letter-spacing: 1.6px; color: #5B4A40; font-weight: 600">{{ t.k0 }}</span>
+    <h1 style="margin: 0; font-size: 38px; line-height: 1.08; font-weight: 600; letter-spacing: -1.2px">{{ t.k1 }}</h1>
+  </div>
+  <div style="display: flex; gap: 10px; margin-top: 28px">
+    <sc-for list="{{ heroArt }}" as="item" hint-placeholder-count="4">
+      <div style="width: 64px; height: 64px; border-radius: 12px; background: #FFF1D2; padding: 8px; box-sizing: border-box"><sc-if value="{{ item.isRice }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M26 34 C22 52 20 70 24 82 C34 88 62 88 72 82 C76 70 74 52 70 34 Z" fill="#E8CF9C"></path><path d="M26 34 C22 52 20 70 24 82 C30 85 36 86 42 86 C34 70 33 50 36 34 Z" fill="#D9BB80"></path><path d="M30 34 L36 18 L60 18 L66 34 Z" fill="#F1DDB3"></path><path d="M36 18 C42 14 54 14 60 18 L58 22 C52 19 44 19 38 22 Z" fill="#C9A86A"></path><rect x="33" y="27" width="30" height="6" rx="3" fill="#B98F4A"></rect><rect x="30" y="50" width="36" height="18" rx="3" fill="#FFF8E8"></rect><path d="M36 59 h24" stroke="#C9A86A" stroke-width="3" stroke-linecap="round"></path><ellipse cx="18" cy="84" rx="2.4" ry="1.2" fill="#FFF6DF"></ellipse><ellipse cx="80" cy="85" rx="2.4" ry="1.2" fill="#FFF6DF" transform="rotate(25 80 85)"></ellipse><ellipse cx="74" cy="88" rx="2.4" ry="1.2" fill="#FFF6DF"></ellipse></svg></sc-if>
+<sc-if value="{{ item.isPulses }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="84" rx="32" ry="5" fill="#000" opacity="0.08"></ellipse><ellipse cx="48" cy="46" rx="34" ry="10" fill="#F2B632"></ellipse><circle cx="34" cy="42" r="3" fill="#E39E12"></circle><circle cx="44" cy="39" r="3" fill="#FFD25E"></circle><circle cx="54" cy="42" r="3" fill="#E39E12"></circle><circle cx="62" cy="39" r="3" fill="#FFD25E"></circle><circle cx="40" cy="47" r="3" fill="#FFD25E"></circle><circle cx="50" cy="48" r="3" fill="#E8A41C"></circle><circle cx="60" cy="47" r="3" fill="#FFD25E"></circle><circle cx="70" cy="44" r="3" fill="#E39E12"></circle><circle cx="27" cy="45" r="3" fill="#FFD25E"></circle><path d="M14 46 C16 68 30 80 48 80 C66 80 80 68 82 46 C78 54 64 58 48 58 C32 58 18 54 14 46 Z" fill="#9C5B2E"></path><path d="M14 46 C16 68 30 80 48 80 C40 76 30 66 28 55 C20 53 16 50 14 46 Z" fill="#83491F"></path><path d="M30 66 C38 70 58 70 66 66" stroke="#B9763F" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artTomato }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="28" ry="5" fill="#000" opacity="0.08"></ellipse><circle cx="62" cy="58" r="20" fill="#D93A26"></circle><path d="M62 40 l4 6 7-1 -5 5 3 6 -6-3 -5 4 1-7 -6-3 7-1z" fill="#3E8E2F"></path><circle cx="40" cy="54" r="27" fill="#E8432C"></circle><path d="M22 46 C26 36 34 32 42 32" stroke="#FF8A72" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M40 27 l5 8 9-2 -6 7 4 8 -8-4 -6 6 1-9 -8-4 9-2z" fill="#4C9E35"></path><path d="M40 28 v-7" stroke="#3E8E2F" stroke-width="3.5" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artOnion }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="28" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M48 14 C46 24 42 28 34 34 C20 44 20 70 34 78 C42 83 54 83 62 78 C76 70 76 44 62 34 C54 28 50 24 48 14 Z" fill="#A8456B"></path><path d="M48 18 C47 28 44 32 38 38 C30 48 31 68 40 76 C34 66 34 48 44 38 C47 34 48 28 48 18 Z" fill="#C9678C"></path><path d="M48 30 C56 40 58 62 52 78" stroke="#8A3355" stroke-width="2" fill="none"></path><path d="M48 30 C40 40 38 62 44 78" stroke="#8A3355" stroke-width="2" fill="none"></path><path d="M40 82 l-4 6 M48 83 v6 M56 82 l4 6" stroke="#C8B08A" stroke-width="2" stroke-linecap="round"></path><path d="M48 16 C47 10 50 6 54 4" stroke="#7C9B3A" stroke-width="3" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artBrinjal }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="28" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M58 30 C76 38 80 62 66 76 C54 88 30 84 24 70 C20 60 30 54 38 48 C46 42 46 32 58 30 Z" fill="#5B2A6E"></path><path d="M28 70 C30 62 38 58 44 54" stroke="#8C5AA0" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M50 32 C56 22 66 20 74 26 C70 30 70 36 64 38 C60 34 54 34 50 32 Z" fill="#4C9E35"></path><path d="M68 24 C70 16 74 12 80 10" stroke="#3E8E2F" stroke-width="4" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artChilli }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M24 28 C30 30 32 36 34 46 C38 64 52 76 74 80 C58 84 36 78 28 60 C24 50 22 40 24 28 Z" fill="#2F8F3A"></path><path d="M44 22 C50 24 52 30 54 40 C58 58 70 68 84 72 C70 78 54 70 48 54 C44 44 42 34 44 22 Z" fill="#3FA548"></path><path d="M50 30 C52 42 56 54 64 62" stroke="#7DD07F" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M24 28 C22 22 22 18 26 14 M44 22 C42 16 44 12 48 10" stroke="#5C7A2A" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artOkra }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M20 30 C26 26 32 28 36 34 C48 52 62 66 80 78 C62 78 44 68 32 54 C24 46 18 38 20 30 Z" fill="#5FA83A"></path><path d="M24 34 C34 48 50 64 74 76" stroke="#3F7F22" stroke-width="2" fill="none"></path><path d="M38 22 C44 20 50 24 52 30 C58 50 66 62 78 70 C64 70 52 60 46 46 C42 38 36 30 38 22 Z" fill="#79BE4C"></path><path d="M42 26 C48 42 58 58 72 68" stroke="#4C8E2C" stroke-width="2" fill="none"></path><path d="M20 30 C16 26 16 20 20 18 M38 22 C36 18 38 14 42 12" stroke="#4E6A22" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+</div>
+    </sc-for>
+  </div>
+  
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 14px">
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #5B4A40">{{ t.k3 }}
+      <div style="display: flex; align-items: center; border-bottom: 2px solid #1E1410; height: 52px; gap: 12px">
+        <span style="font-size: 20px; color: #5B4A40">+91</span>
+        <input value="{{ mobile }}" onChange="{{ onMobile }}" inputmode="numeric" style="border: 0; outline: 0; flex: 1; font-size: 22px; font-weight: 500; letter-spacing: 1px; color: #1E1410; background: transparent; min-width: 0">
+      </div>
+    </label>
+    <button onClick="{{ goOtp }}" style="border: 0; width: 100%; height: 56px; border-radius: 999px; background: #9E1F1A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 24px; font-size: 17px; font-weight: 700; box-shadow: 0 8px 18px rgba(158,31,26,0.25); box-sizing: border-box"><span>{{ t.k4 }}</span><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFC531; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+    <a href="#" style="font-size: 14px; font-weight: 600; text-align: center; padding: 8px 0">{{ t.k5 }}</a>
+    <p style="margin: 0; font-size: 12px; color: #6B5A4E; text-align: center">{{ t.k6 }}</p>
+  </div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isOtp }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+<div style="flex: 1; display: flex; flex-direction: column; padding: 12px 24px 24px; gap: 22px">
+  <button onClick="{{ goLogin }}" aria-label="Back" style="border: 0; background: transparent; width: 44px; height: 44px; margin-left: -10px; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg></button>
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px">{{ t.k7 }}</h1>
+    <p style="margin: 0; font-size: 15px; color: #5B4A40; line-height: 1.5">{{ t.k8 }} {{ mobile }}.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+    <div style="height: 60px; border-bottom: 2px solid #1E1410; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500">4</div>
+    <div style="height: 60px; border-bottom: 2px solid #1E1410; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500">8</div>
+    <div style="height: 60px; border-bottom: 2px solid #1E1410; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500">2</div>
+    <div style="height: 60px; border-bottom: 2px solid #1E1410; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500">9</div>
+    <div style="height: 60px; border-bottom: 2px solid #9E1F1A; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500"></div>
+    <div style="height: 60px; border-bottom: 2px solid #D9C9B0; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500"></div>
+  </div>
+  <div style="display: flex; justify-content: space-between; font-size: 14px; color: #5B4A40"><span>{{ t.k9 }}</span><span>{{ t.k10 }}</span></div>
+  <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #5B4A40">{{ t.k11 }}
+    <div style="display: flex; align-items: center; border-bottom: 1.5px solid #D9C9B0; height: 48px"><input type="password" value="divimart2026" readonly style="border: 0; outline: 0; flex: 1; font-size: 20px; background: transparent; min-width: 0"></div>
+    <span style="font-size: 12px">{{ t.k12 }}</span>
+  </label>
+  <button onClick="{{ goHome }}" style="border: 0; width: 100%; margin-top: auto; height: 56px; border-radius: 999px; background: #9E1F1A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 24px; font-size: 17px; font-weight: 700; box-shadow: 0 8px 18px rgba(158,31,26,0.25); box-sizing: border-box"><span>{{ t.k13 }}</span><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFC531; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 8px; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span><span style="display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,248,234,0.18); background: rgba(255,248,234,0.06); margin-left: auto; flex-shrink: 0; box-sizing: border-box" aria-label="Delivery Sunday 20 December. Orders close Friday 5 PM, {{ cutoffLeft }}"><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #FFF8EA; line-height: 1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFF8EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>{{ t.k14 }}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFC531; line-height: 1; font-variant-numeric: tabular-nums"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFC531" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ cutoffLeft }}</span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 2px 20px 0; display: flex; flex-direction: column; background: #FFF8EA">
+    <div class="d-scroll" style="display: flex; gap: 22px; overflow-x: auto; border-bottom: 1px solid #EADBC2">
+      <sc-for list="{{ cats }}" as="item" hint-placeholder-count="4">
+        <sc-if value="{{ item.active }}" hint-placeholder-val="{{ false }}"><button onClick="{{ item.pick }}" style="border: 0; border-bottom: 3px solid #9E1F1A; background: transparent; color: #9E1F1A; height: 52px; padding: 0; font-size: 18px; font-weight: 700; white-space: nowrap; margin-bottom: -1px">{{ item.dlabel }}</button></sc-if>
+        <sc-if value="{{ item.inactive }}" hint-placeholder-val="{{ true }}"><button onClick="{{ item.pick }}" style="border: 0; border-bottom: 2px solid transparent; background: transparent; color: #5B4A40; height: 52px; padding: 0; font-size: 18px; font-weight: 500; white-space: nowrap; margin-bottom: -1px">{{ item.dlabel }}</button></sc-if>
+      </sc-for>
+    </div>
+  </div>
+  <div class="d-scroll" style="flex: 1; overflow-y: auto; padding: 0 20px 172px; display: flex; flex-direction: column">
+    
+    <sc-for list="{{ products }}" as="item" hint-placeholder-count="6">
+      <div style="display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid #EADBC2">
+        <div style="width: 76px; height: 76px; border-radius: 14px; background: #FFF1D2; padding: 8px; box-sizing: border-box; flex-shrink: 0"><sc-if value="{{ item.isRice }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M26 34 C22 52 20 70 24 82 C34 88 62 88 72 82 C76 70 74 52 70 34 Z" fill="#E8CF9C"></path><path d="M26 34 C22 52 20 70 24 82 C30 85 36 86 42 86 C34 70 33 50 36 34 Z" fill="#D9BB80"></path><path d="M30 34 L36 18 L60 18 L66 34 Z" fill="#F1DDB3"></path><path d="M36 18 C42 14 54 14 60 18 L58 22 C52 19 44 19 38 22 Z" fill="#C9A86A"></path><rect x="33" y="27" width="30" height="6" rx="3" fill="#B98F4A"></rect><rect x="30" y="50" width="36" height="18" rx="3" fill="#FFF8E8"></rect><path d="M36 59 h24" stroke="#C9A86A" stroke-width="3" stroke-linecap="round"></path><ellipse cx="18" cy="84" rx="2.4" ry="1.2" fill="#FFF6DF"></ellipse><ellipse cx="80" cy="85" rx="2.4" ry="1.2" fill="#FFF6DF" transform="rotate(25 80 85)"></ellipse><ellipse cx="74" cy="88" rx="2.4" ry="1.2" fill="#FFF6DF"></ellipse></svg></sc-if>
+<sc-if value="{{ item.isPulses }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="84" rx="32" ry="5" fill="#000" opacity="0.08"></ellipse><ellipse cx="48" cy="46" rx="34" ry="10" fill="#F2B632"></ellipse><circle cx="34" cy="42" r="3" fill="#E39E12"></circle><circle cx="44" cy="39" r="3" fill="#FFD25E"></circle><circle cx="54" cy="42" r="3" fill="#E39E12"></circle><circle cx="62" cy="39" r="3" fill="#FFD25E"></circle><circle cx="40" cy="47" r="3" fill="#FFD25E"></circle><circle cx="50" cy="48" r="3" fill="#E8A41C"></circle><circle cx="60" cy="47" r="3" fill="#FFD25E"></circle><circle cx="70" cy="44" r="3" fill="#E39E12"></circle><circle cx="27" cy="45" r="3" fill="#FFD25E"></circle><path d="M14 46 C16 68 30 80 48 80 C66 80 80 68 82 46 C78 54 64 58 48 58 C32 58 18 54 14 46 Z" fill="#9C5B2E"></path><path d="M14 46 C16 68 30 80 48 80 C40 76 30 66 28 55 C20 53 16 50 14 46 Z" fill="#83491F"></path><path d="M30 66 C38 70 58 70 66 66" stroke="#B9763F" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artTomato }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="28" ry="5" fill="#000" opacity="0.08"></ellipse><circle cx="62" cy="58" r="20" fill="#D93A26"></circle><path d="M62 40 l4 6 7-1 -5 5 3 6 -6-3 -5 4 1-7 -6-3 7-1z" fill="#3E8E2F"></path><circle cx="40" cy="54" r="27" fill="#E8432C"></circle><path d="M22 46 C26 36 34 32 42 32" stroke="#FF8A72" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M40 27 l5 8 9-2 -6 7 4 8 -8-4 -6 6 1-9 -8-4 9-2z" fill="#4C9E35"></path><path d="M40 28 v-7" stroke="#3E8E2F" stroke-width="3.5" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artOnion }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="28" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M48 14 C46 24 42 28 34 34 C20 44 20 70 34 78 C42 83 54 83 62 78 C76 70 76 44 62 34 C54 28 50 24 48 14 Z" fill="#A8456B"></path><path d="M48 18 C47 28 44 32 38 38 C30 48 31 68 40 76 C34 66 34 48 44 38 C47 34 48 28 48 18 Z" fill="#C9678C"></path><path d="M48 30 C56 40 58 62 52 78" stroke="#8A3355" stroke-width="2" fill="none"></path><path d="M48 30 C40 40 38 62 44 78" stroke="#8A3355" stroke-width="2" fill="none"></path><path d="M40 82 l-4 6 M48 83 v6 M56 82 l4 6" stroke="#C8B08A" stroke-width="2" stroke-linecap="round"></path><path d="M48 16 C47 10 50 6 54 4" stroke="#7C9B3A" stroke-width="3" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artBrinjal }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="28" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M58 30 C76 38 80 62 66 76 C54 88 30 84 24 70 C20 60 30 54 38 48 C46 42 46 32 58 30 Z" fill="#5B2A6E"></path><path d="M28 70 C30 62 38 58 44 54" stroke="#8C5AA0" stroke-width="5" fill="none" stroke-linecap="round"></path><path d="M50 32 C56 22 66 20 74 26 C70 30 70 36 64 38 C60 34 54 34 50 32 Z" fill="#4C9E35"></path><path d="M68 24 C70 16 74 12 80 10" stroke="#3E8E2F" stroke-width="4" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artChilli }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M24 28 C30 30 32 36 34 46 C38 64 52 76 74 80 C58 84 36 78 28 60 C24 50 22 40 24 28 Z" fill="#2F8F3A"></path><path d="M44 22 C50 24 52 30 54 40 C58 58 70 68 84 72 C70 78 54 70 48 54 C44 44 42 34 44 22 Z" fill="#3FA548"></path><path d="M50 30 C52 42 56 54 64 62" stroke="#7DD07F" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M24 28 C22 22 22 18 26 14 M44 22 C42 16 44 12 48 10" stroke="#5C7A2A" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+<sc-if value="{{ item.artOkra }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 96 96" width="100%" height="100%" aria-hidden="true"><ellipse cx="48" cy="86" rx="30" ry="5" fill="#000" opacity="0.08"></ellipse><path d="M20 30 C26 26 32 28 36 34 C48 52 62 66 80 78 C62 78 44 68 32 54 C24 46 18 38 20 30 Z" fill="#5FA83A"></path><path d="M24 34 C34 48 50 64 74 76" stroke="#3F7F22" stroke-width="2" fill="none"></path><path d="M38 22 C44 20 50 24 52 30 C58 50 66 62 78 70 C64 70 52 60 46 46 C42 38 36 30 38 22 Z" fill="#79BE4C"></path><path d="M42 26 C48 42 58 58 72 68" stroke="#4C8E2C" stroke-width="2" fill="none"></path><path d="M20 30 C16 26 16 20 20 18 M38 22 C36 18 38 14 42 12" stroke="#4E6A22" stroke-width="3.5" fill="none" stroke-linecap="round"></path></svg></sc-if>
+</div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span style="font-size: 19px; font-weight: 700; line-height: 1.3">{{ item.dname }}</span>
+          <span style="font-size: 14px; color: #5B4A40">{{ item.dsub }}</span>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px"><span style="display: flex; gap: 8px; align-items: center"><span style="font-size: 19px; font-weight: 700">{{ item.priceTxt }}</span><sc-if value="{{ item.cod }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; background: #FFE7B0; color: #1E1410; font-weight: 700; padding: 1px 8px; border-radius: 6px">{{ t.k15 }}</span></sc-if></span><sc-if value="{{ item.notInCart }}" hint-placeholder-val="{{ true }}"><button onClick="{{ item.add }}" style="border: 1.5px solid #9E1F1A; background: #FFFFFF; color: #9E1F1A; width: 92px; height: 44px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; flex-shrink: 0">{{ t.k16 }}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9E1F1A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if><sc-if value="{{ item.inCart }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; justify-content: space-between; background: #9E1F1A; border-radius: 999px; width: 92px; height: 44px; flex-shrink: 0"><button onClick="{{ item.dec }}" aria-label="Remove one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">−</button><span style="color: #FFFFFF; font-weight: 700; font-size: 16px; min-width: 14px; text-align: center">{{ item.qty }}</span><button onClick="{{ item.inc }}" aria-label="Add one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">+</button></div></sc-if></div>
+        </div>
+      </div>
+    </sc-for>
+    <p style="margin: 14px 0 0; font-size: 12px; color: #6B5A4E">{{ t.k17 }}</p>
+  </div>
+  <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+    <a href="#" onClick="{{ openSheet }}" style="position: absolute; left: 16px; right: 16px; bottom: 90px; height: 56px; border-radius: 999px; background: #9E1F1A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 22px; box-shadow: 0 8px 18px rgba(158,31,26,0.25)">
+      <span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 12px; font-weight: 600; color: #FFE7B0">{{ cartLabel }}</span><span style="font-size: 17px; font-weight: 700">{{ subtotalTxt }}</span></span>
+      <span style="font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; background: #FFC531; color: #1E1410; height: 44px; padding: 0 16px; border-radius: 999px">{{ t.k18 }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+    </a>
+  </sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 8px; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span><span style="display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,248,234,0.18); background: rgba(255,248,234,0.06); margin-left: auto; flex-shrink: 0; box-sizing: border-box" aria-label="Delivery Sunday 20 December. Orders close Friday 5 PM, {{ cutoffLeft }}"><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #FFF8EA; line-height: 1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFF8EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>{{ t.k14 }}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFC531; line-height: 1; font-variant-numeric: tabular-nums"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFC531" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ cutoffLeft }}</span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #FFF8EA; border-bottom: 1px solid #EADBC2">
+    <button onClick="{{ goHome }}" aria-label="Back" style="border: 1.5px solid #EADBC2; background: #FFFFFF; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg></button>
+    <div style="display: flex; flex-direction: column; line-height: 1.2"><h1 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.3px">{{ t.k19 }}</h1><span style="font-size: 13px; color: #5B4A40">{{ cartLabel }} {{ t.k20 }}</span></div>
+  </div>
+  <div class="d-scroll" style="flex: 1; overflow-y: auto; padding: 4px 20px 24px; display: flex; flex-direction: column">
+    <sc-if value="{{ showGap }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 6px 0 16px">
+        <span style="font-size: 14px; color: #1E1410">{{ gapTxt }} {{ t.k21 }}</span>
+        <div style="height: 3px; background: #EADBC2"><div style="height: 3px; width: {{ progressPct }}; background: #9E1F1A"></div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ freeUnlocked }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #9E1F1A; font-weight: 600; padding: 6px 0 16px">{{ t.k22 }}</span></sc-if>
+    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding: 40px 0; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 18px; font-weight: 600">{{ t.k23 }}</span><a href="#" onClick="{{ goHome }}" style="font-weight: 600">{{ t.k24 }}</a></div></sc-if>
+    <sc-if value="{{ hasCod }}" hint-placeholder-val="{{ true }}"><div style="background: #FFFFFF; border-radius: 22px; padding: 12px 14px 4px; display: flex; flex-direction: column; margin-bottom: 12px; border: 1px solid #F1E6D3">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px"><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 700">{{ t.k25 }}</span><span style="font-size: 12px; color: #5B4A40">{{ t.k26 }}</span></span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700; background: #E7F3DD; color: #1F5B12; border-radius: 999px; padding: 3px 10px">{{ t.k27 }}</span><span style="font-size: 15px; font-weight: 700">{{ codSubTxt }}</span></span></div>
+      <sc-for list="{{ codItems }}" as="item" hint-placeholder-count="3">
+        <div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid #F1E6D3">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 18px; font-weight: 700; line-height: 1.3">{{ item.dname }}</span>
+            <span style="font-size: 14px; color: #5B4A40">{{ item.dsub }}</span>
+            
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #9E1F1A; border-radius: 999px; width: 92px; height: 44px; flex-shrink: 0"><button onClick="{{ item.dec }}" aria-label="Remove one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">−</button><span style="color: #FFFFFF; font-weight: 700; font-size: 16px; min-width: 14px; text-align: center">{{ item.qty }}</span><button onClick="{{ item.inc }}" aria-label="Add one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">+</button></div>
+          <span style="font-size: 15px; font-weight: 600; min-width: 58px; text-align: right">{{ item.lineTxt }}</span>
+        </div>
+      </sc-for>
+    </div></sc-if>
+    <sc-if value="{{ hasVeg }}" hint-placeholder-val="{{ true }}"><div style="background: #FFFFFF; border-radius: 22px; padding: 12px 14px 4px; display: flex; flex-direction: column; margin-bottom: 12px; border: 1px solid #F1E6D3">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px"><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 700">{{ t.k28 }}</span><span style="font-size: 12px; color: #5B4A40">{{ t.k29 }}</span></span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700; background: #FFE7B0; color: #1E1410; border-radius: 999px; padding: 3px 10px">{{ t.k30 }}</span><span style="font-size: 15px; font-weight: 700">{{ onSubTxt }}</span></span></div>
+      <sc-for list="{{ onlineItems }}" as="item" hint-placeholder-count="3">
+        <div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid #F1E6D3">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 18px; font-weight: 700; line-height: 1.3">{{ item.dname }}</span>
+            <span style="font-size: 14px; color: #5B4A40">{{ item.dsub }}</span>
+            
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #9E1F1A; border-radius: 999px; width: 92px; height: 44px; flex-shrink: 0"><button onClick="{{ item.dec }}" aria-label="Remove one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">−</button><span style="color: #FFFFFF; font-weight: 700; font-size: 16px; min-width: 14px; text-align: center">{{ item.qty }}</span><button onClick="{{ item.inc }}" aria-label="Add one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">+</button></div>
+          <span style="font-size: 15px; font-weight: 600; min-width: 58px; text-align: right">{{ item.lineTxt }}</span>
+        </div>
+      </sc-for>
+    </div></sc-if>
+    <div style="display: flex; flex-direction: column; gap: 6px; padding: 4px 4px 12px; font-size: 14px">
+      <div style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k31 }}</span><span>{{ subtotalTxt }}</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k32 }} <span style="font-size: 12px">{{ t.k33 }}</span></span><span>{{ feeTxt }}</span></div>
+    </div>
+  </div>
+  <div style="padding: 10px 16px 16px">
+    <div style="background: #1E1410; border-radius: 999px; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 24px; box-shadow: 0 10px 24px rgba(30,20,16,0.25)">
+      <span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 12px; color: #F3E6CF">{{ t.k34 }}</span><span style="font-size: 20px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.3px">{{ totalTxt }}</span></span>
+      <a href="#" onClick="{{ goCheckout }}" style="height: 52px; border-radius: 999px; background: #FFC531; color: #1E1410; text-decoration: none; display: flex; align-items: center; gap: 8px; padding: 0 20px; font-size: 16px; font-weight: 700">{{ t.k35 }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 8px; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span><span style="display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,248,234,0.18); background: rgba(255,248,234,0.06); margin-left: auto; flex-shrink: 0; box-sizing: border-box" aria-label="Delivery Sunday 20 December. Orders close Friday 5 PM, {{ cutoffLeft }}"><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #FFF8EA; line-height: 1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFF8EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>{{ t.k14 }}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFC531; line-height: 1; font-variant-numeric: tabular-nums"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFC531" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ cutoffLeft }}</span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #FFF8EA; border-bottom: 1px solid #EADBC2">
+    <button onClick="{{ goCart }}" aria-label="Back" style="border: 1.5px solid #EADBC2; background: #FFFFFF; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg></button>
+    <div style="display: flex; flex-direction: column; line-height: 1.2"><h1 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.3px">{{ t.k35 }}</h1><span style="font-size: 13px; color: #5B4A40">{{ t.k36 }}</span></div>
+  </div>
+  <div class="d-scroll" style="flex: 1; overflow-y: auto; padding: 0 20px 24px; display: flex; flex-direction: column">
+    <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #1E1410; border-bottom: 1px solid #EADBC2">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; letter-spacing: 1.2px; color: #5B4A40; font-weight: 600">{{ t.k37 }}</span><span style="font-size: 15px; line-height: 1.45">{{ t.k38 }}</span></div>
+      <a href="#" style="font-size: 14px; font-weight: 600">{{ t.k39 }}</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid #EADBC2"><span style="font-size: 12px; letter-spacing: 1.2px; color: #5B4A40; font-weight: 600">{{ t.k40 }}</span><span style="font-size: 15px">{{ t.k41 }}</span></div>
+    <span style="font-size: 12px; letter-spacing: 1.2px; color: #5B4A40; font-weight: 600; padding: 20px 0 10px">{{ t.k42 }}</span>
+    <label style="display: flex; gap: 14px; padding: 16px; border: 1.5px solid {{ payAllBorder }}; border-radius: 14px; cursor: pointer; background: #FFFFFF">
+      <input type="radio" name="pay-d" checked="{{ payAll }}" onChange="{{ pickAll }}" style="width: 20px; height: 20px; accent-color: #9E1F1A; margin: 2px 0 0; flex-shrink: 0">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="display: flex; justify-content: space-between"><span style="font-size: 18px; font-weight: 700">{{ t.k43 }}</span><span style="font-size: 18px; font-weight: 700">{{ totalTxt }}</span></span><span style="font-size: 14px; color: #5B4A40; line-height: 1.45">{{ t.k44 }}</span></div>
+    </label>
+    <sc-if value="{{ hasCod }}" hint-placeholder-val="{{ true }}">
+    <label style="display: flex; gap: 14px; padding: 16px; border: 1.5px solid {{ paySplitBorder }}; border-radius: 14px; cursor: pointer; background: #FFFFFF; margin-top: 10px">
+      <input type="radio" name="pay-d" checked="{{ paySplit }}" onChange="{{ pickSplit }}" style="width: 20px; height: 20px; accent-color: #9E1F1A; margin: 2px 0 0; flex-shrink: 0">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 18px; font-weight: 700">{{ t.k45 }}</span><span style="font-size: 14px; color: #5B4A40; line-height: 1.45">{{ t.k46 }}</span>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; border-top: 1px solid #EADBC2; padding-top: 8px"><span style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k47 }}</span><span style="font-weight: 600">{{ splitNowTxt }}</span></span><span style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k48 }}</span><span style="font-weight: 600">{{ splitDoorTxt }}</span></span></div>
+      </div>
+    </label>
+    </sc-if>
+    <sc-if value="{{ noCod }}" hint-placeholder-val="{{ false }}"><p style="margin: 10px 0 0; font-size: 14px; color: #5B4A40">{{ t.k49 }}</p></sc-if>
+    <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 0 0; font-size: 14px">
+      <div style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ cartLabel }}</span><span>{{ subtotalTxt }}</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k32 }}</span><span>{{ feeTxt }}</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 600"><span>{{ t.k34 }}</span><span>{{ totalTxt }}</span></div>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 18px; border-top: 1px solid #EADBC2; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{ hasDoor }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #5B4A40; text-align: center">{{ doorTxt }} {{ t.k50 }}</span></sc-if>
+    <a href="#" onClick="{{ goDone }}" style="height: 56px; border-radius: 999px; background: #9E1F1A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 24px; font-size: 17px; font-weight: 700; box-shadow: 0 8px 18px rgba(158,31,26,0.25); box-sizing: border-box"><span style="display: flex; flex-direction: column; line-height: 1.2"><span>{{ payCta }}</span><sc-if value="{{ payNow }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; font-weight: 600; color: #FFE7B0">{{ t.k51 }}</span></sc-if><sc-if value="{{ payNothingNow }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #FFE7B0">{{ t.k52 }}</span></sc-if></span><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFC531; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 8px; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span><span style="display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,248,234,0.18); background: rgba(255,248,234,0.06); margin-left: auto; flex-shrink: 0; box-sizing: border-box" aria-label="Delivery Sunday 20 December. Orders close Friday 5 PM, {{ cutoffLeft }}"><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #FFF8EA; line-height: 1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFF8EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>{{ t.k14 }}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFC531; line-height: 1; font-variant-numeric: tabular-nums"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFC531" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ cutoffLeft }}</span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+<div class="d-scroll" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; padding: 24px 24px 20px">
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" stroke="#9E1F1A" stroke-width="2"></circle><path d="M14 25l7 7 13-15" stroke="#9E1F1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <h1 style="margin: 22px 0 0; font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -1px">{{ t.k53 }}</h1>
+  <span style="font-size: 14px; color: #5B4A40; margin-top: 10px">{{ orderId }} {{ t.k54 }}</span>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; border-top: 1px solid #1E1410; border-bottom: 1px solid #EADBC2">
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 12px 16px 0; border-right: 1px solid #EADBC2"><span style="font-size: 12px; letter-spacing: 1.2px; color: #5B4A40; font-weight: 600">{{ t.k55 }}</span><span style="font-size: 18px; font-weight: 600; line-height: 1.3">{{ t.k56 }}<br>{{ t.k57 }}</span></div>
+    <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 0 16px 16px"><span style="font-size: 12px; letter-spacing: 1.2px; color: #5B4A40; font-weight: 600">{{ t.k40 }}</span><span style="font-size: 18px; font-weight: 600; line-height: 1.3; color: #9E1F1A">{{ t.k58 }}<br>{{ t.k59 }}</span></div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0; font-size: 15px; border-bottom: 1px solid #EADBC2">
+    <div style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k60 }}</span><span>{{ nowTxt }}</span></div>
+    <div style="display: flex; justify-content: space-between"><span style="color: #5B4A40">{{ t.k61 }}</span><span>{{ doorTxt }}</span></div>
+    <div style="display: flex; justify-content: space-between; font-weight: 600"><span>{{ t.k34 }}</span><span>{{ totalTxt }}</span></div>
+  </div>
+  <p style="margin: 16px 0 0; font-size: 14px; color: #5B4A40; line-height: 1.5">{{ t.k62 }}</p>
+  <a href="#" onClick="{{ goTrack }}" style="margin-top: auto; height: 56px; border-radius: 999px; background: #9E1F1A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 24px; font-size: 17px; font-weight: 700; box-shadow: 0 8px 18px rgba(158,31,26,0.25); box-sizing: border-box"><span>{{ t.k63 }}</span><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFC531; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+  <a href="#" onClick="{{ goHome }}" style="height: 48px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">{{ t.k64 }}</a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTrack }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+  <div style="background: #1E1410; border-radius: 0 0 28px 28px; padding: 14px 18px 14px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 8px; position: relative">
+      <span style="display: flex; align-items: center; gap: 8px; flex-shrink: 0"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#FFC531"></rect><path d="M11 25c0-8 5-14 15-15 0 9-5 15-13 15z" fill="#9E1F1A"></path><path d="M12 24l8-8" stroke="#FFC531" stroke-width="2" stroke-linecap="round"></path></svg><span style="font-size: 17px; font-weight: 700; letter-spacing: -0.4px; color: #FFF8EA">Divi<span style="color: #FFC531">Mart</span></span></span><span style="display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,248,234,0.18); background: rgba(255,248,234,0.06); margin-left: auto; flex-shrink: 0; box-sizing: border-box" aria-label="Delivery Sunday 20 December. Orders close Friday 5 PM, {{ cutoffLeft }}"><span style="display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #FFF8EA; line-height: 1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFF8EA" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17" cy="18" r="1.8"></circle></svg>{{ t.k14 }}</span><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #FFC531; line-height: 1; font-variant-numeric: tabular-nums"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFC531" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{ cutoffLeft }}</span></span>
+      <div style="display: flex; background: rgba(255,248,234,0.12); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0">
+        <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}"><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button onClick="{{ setTe }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+        <sc-if value="{{ isTe }}" hint-placeholder-val="{{ false }}"><button onClick="{{ setEn }}" style="border: 0; background: transparent; color: #F3E6CF; font-weight: 600; font-size: 14px; min-width: 40px; height: 38px; border-radius: 999px">EN</button><button style="border: 0; background: #FFC531; color: #1E1410; font-weight: 700; font-size: 15px; min-width: 40px; height: 38px; border-radius: 999px" aria-label="Telugu">తె</button></sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #FFF8EA; border-bottom: 1px solid #EADBC2">
+    <button onClick="{{ goHome }}" aria-label="Back" style="border: 1.5px solid #EADBC2; background: #FFFFFF; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg></button>
+    <div style="display: flex; flex-direction: column; line-height: 1.2"><h1 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.3px">{{ t.k63 }}</h1><span style="font-size: 13px; color: #5B4A40">{{ orderId }}</span></div>
+  </div>
+  <div class="d-scroll" style="flex: 1; overflow-y: auto; padding: 16px 24px 110px; display: flex; flex-direction: column">
+    <span style="font-size: 12px; letter-spacing: 1.4px; color: #5B4A40; font-weight: 600">{{ t.k65 }}</span>
+    <span style="font-size: 34px; font-weight: 600; letter-spacing: -1px; margin-top: 4px">{{ t.k66 }}</span>
+    <span style="font-size: 14px; color: #5B4A40; margin-top: 6px">{{ t.k67 }}</span>
+    <div style="display: flex; flex-direction: column; margin-top: 28px; border-top: 1px solid #1E1410; padding-top: 20px">
+      <sc-for list="{{ steps }}" as="item" hint-placeholder-count="5">
+        <div style="display: flex; gap: 16px">
+          <div style="display: flex; flex-direction: column; align-items: center; width: 14px; padding-top: 5px">
+            <sc-if value="{{ item.done }}" hint-placeholder-val="{{ false }}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #1E1410"></span></sc-if>
+            <sc-if value="{{ item.current }}" hint-placeholder-val="{{ false }}"><span style="width: 12px; height: 12px; border-radius: 50%; background: #9E1F1A; box-shadow: 0 0 0 5px #FBE3DF"></span></sc-if>
+            <sc-if value="{{ item.upcoming }}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #C9B79C; box-sizing: border-box"></span></sc-if>
+            <sc-if value="{{ item.notLast }}" hint-placeholder-val="{{ true }}"><span style="width: 1px; flex: 1; min-height: 30px; background: #D9C9B0; margin-top: 4px"></span></sc-if>
+          </div>
+          <div style="display: flex; flex-direction: column; padding-bottom: 20px"><span style="font-size: 18px; font-weight: 700">{{ item.label }}</span><span style="font-size: 14px; color: #5B4A40">{{ item.sub }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasDoor }}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; padding: 16px 0; border-top: 1px solid #EADBC2; font-size: 15px"><span style="color: #5B4A40">{{ t.k61 }}</span><span style="font-weight: 600">{{ doorTxt }}</span></div></sc-if>
+    <a href="#" style="height: 52px; border: 1.5px solid #1E1410; border-radius: 999px; color: #1E1410; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; margin-top: 12px">{{ t.k68 }}</a>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ false }}">
+<nav style="position: absolute; left: 16px; right: 16px; bottom: 14px; height: 64px; background: #1E1410; border-radius: 999px; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; box-shadow: 0 12px 28px rgba(30,20,16,0.28)">
+  <sc-if value="{{ navHomeOn }}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{ goHome }}" aria-current="page" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 16px; border-radius: 999px; background: #FFC531; color: #1E1410; text-decoration: none; font-size: 15px; font-weight: 700"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"></path></svg></span><span>{{ t.k69 }}</span></a></sc-if>
+  <sc-if value="{{ navHomeOff }}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ goHome }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 48px; min-width: 64px; color: #F3E6CF; text-decoration: none; font-size: 11px; font-weight: 600"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3E6CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"></path></svg></span><span>{{ t.k69 }}</span></a></sc-if>
+  <sc-if value="{{ navCartOn }}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{ goCart }}" aria-current="page" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 16px; border-radius: 999px; background: #FFC531; color: #1E1410; text-decoration: none; font-size: 15px; font-weight: 700"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="position: absolute; top: -6px; right: -9px; min-width: 18px; height: 18px; border-radius: 9px; background: #9E1F1A; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 4px; box-sizing: border-box; border: 2px solid #FFC531">{{ cartCount }}</span></span><span>{{ t.k70 }}</span></a></sc-if>
+  <sc-if value="{{ navCartOff }}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ goCart }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 48px; min-width: 64px; color: #F3E6CF; text-decoration: none; font-size: 11px; font-weight: 600"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3E6CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg><span style="position: absolute; top: -6px; right: -9px; min-width: 18px; height: 18px; border-radius: 9px; background: #9E1F1A; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 4px; box-sizing: border-box; border: 2px solid #1E1410">{{ cartCount }}</span></span><span>{{ t.k70 }}</span></a></sc-if>
+  <sc-if value="{{ navTrackOn }}" hint-placeholder-val="{{ false }}"><a href="#" onClick="{{ goTrack }}" aria-current="page" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 16px; border-radius: 999px; background: #FFC531; color: #1E1410; text-decoration: none; font-size: 15px; font-weight: 700"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span>{{ t.k71 }}</span></a></sc-if>
+  <sc-if value="{{ navTrackOff }}" hint-placeholder-val="{{ true }}"><a href="#" onClick="{{ goTrack }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 48px; min-width: 64px; color: #F3E6CF; text-decoration: none; font-size: 11px; font-weight: 600"><span style="position: relative; display: flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F3E6CF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><span>{{ t.k71 }}</span></a></sc-if>
+</nav>
+</sc-if>
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(30,20,16,0.45); display: flex; flex-direction: column; justify-content: flex-end; z-index: 5">
+  <button onClick="{{ closeSheet }}" aria-label="Close cart" style="flex: 1; border: 0; background: transparent"></button>
+  <div style="background: #FFF8EA; border-radius: 28px 28px 0 0; padding: 10px 20px 20px; display: flex; flex-direction: column; max-height: 640px; box-shadow: 0 -10px 30px rgba(30,20,16,0.2)">
+    <span style="width: 44px; height: 5px; border-radius: 3px; background: #D9C9B0; align-self: center"></span>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0 6px">
+      <div style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 20px; font-weight: 700; letter-spacing: -0.3px">{{ t.k19 }}</span><span style="font-size: 13px; color: #5B4A40">{{ cartLabel }} {{ t.k20 }}</span></div>
+      <button onClick="{{ closeSheet }}" aria-label="Close" style="border: 1.5px solid #EADBC2; background: #FFFFFF; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <sc-if value="{{ showGap }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; background: #FFF1D2; border-radius: 999px; padding: 6px 14px; margin: 4px 0"><span style="font-size: 13px; font-weight: 600; white-space: nowrap">{{ gapTxt }} {{ t.k72 }}</span><div style="flex: 1; height: 6px; background: #EADBC2; border-radius: 3px; overflow: hidden"><div style="height: 6px; width: {{ progressPct }}; background: #9E1F1A"></div></div></div></sc-if>
+    <sc-if value="{{ freeUnlocked }}" hint-placeholder-val="{{ true }}"><span style="align-self: flex-start; font-size: 13px; font-weight: 700; color: #1F5B12; background: #E7F3DD; border-radius: 999px; padding: 6px 12px; margin: 4px 0">{{ t.k73 }}</span></sc-if>
+    <div class="d-scroll" style="overflow-y: auto; display: flex; flex-direction: column; flex: 1; min-height: 0; padding-top: 6px">
+      <sc-if value="{{ hasCod }}" hint-placeholder-val="{{ true }}"><div style="background: #FFFFFF; border-radius: 22px; padding: 12px 14px 4px; display: flex; flex-direction: column; margin-bottom: 10px; border: 1px solid #F1E6D3">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px"><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 700">{{ t.k25 }}</span><span style="font-size: 12px; color: #5B4A40">{{ t.k26 }}</span></span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700; background: #E7F3DD; color: #1F5B12; border-radius: 999px; padding: 3px 10px">{{ t.k27 }}</span><span style="font-size: 15px; font-weight: 700">{{ codSubTxt }}</span></span></div>
+      <sc-for list="{{ codItems }}" as="item" hint-placeholder-count="3">
+        <div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid #F1E6D3">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 18px; font-weight: 700; line-height: 1.3">{{ item.dname }}</span>
+            <span style="font-size: 14px; color: #5B4A40">{{ item.dsub }}</span>
+            
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #9E1F1A; border-radius: 999px; width: 92px; height: 44px; flex-shrink: 0"><button onClick="{{ item.dec }}" aria-label="Remove one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">−</button><span style="color: #FFFFFF; font-weight: 700; font-size: 16px; min-width: 14px; text-align: center">{{ item.qty }}</span><button onClick="{{ item.inc }}" aria-label="Add one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">+</button></div>
+          <span style="font-size: 15px; font-weight: 600; min-width: 58px; text-align: right">{{ item.lineTxt }}</span>
+        </div>
+      </sc-for>
+    </div></sc-if>
+    <sc-if value="{{ hasVeg }}" hint-placeholder-val="{{ true }}"><div style="background: #FFFFFF; border-radius: 22px; padding: 12px 14px 4px; display: flex; flex-direction: column; margin-bottom: 10px; border: 1px solid #F1E6D3">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px"><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 15px; font-weight: 700">{{ t.k28 }}</span><span style="font-size: 12px; color: #5B4A40">{{ t.k29 }}</span></span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 700; background: #FFE7B0; color: #1E1410; border-radius: 999px; padding: 3px 10px">{{ t.k30 }}</span><span style="font-size: 15px; font-weight: 700">{{ onSubTxt }}</span></span></div>
+      <sc-for list="{{ onlineItems }}" as="item" hint-placeholder-count="3">
+        <div style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-top: 1px solid #F1E6D3">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 18px; font-weight: 700; line-height: 1.3">{{ item.dname }}</span>
+            <span style="font-size: 14px; color: #5B4A40">{{ item.dsub }}</span>
+            
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; background: #9E1F1A; border-radius: 999px; width: 92px; height: 44px; flex-shrink: 0"><button onClick="{{ item.dec }}" aria-label="Remove one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">−</button><span style="color: #FFFFFF; font-weight: 700; font-size: 16px; min-width: 14px; text-align: center">{{ item.qty }}</span><button onClick="{{ item.inc }}" aria-label="Add one" style="border: 0; background: transparent; color: #FFFFFF; width: 32px; height: 44px; font-size: 20px; font-weight: 700; padding: 0">+</button></div>
+          <span style="font-size: 15px; font-weight: 600; min-width: 58px; text-align: right">{{ item.lineTxt }}</span>
+        </div>
+      </sc-for>
+    </div></sc-if>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 2px 12px"><span style="font-size: 14px; color: #5B4A40">{{ t.k74 }}{{ feeTxt }})</span><span style="font-size: 22px; font-weight: 700; letter-spacing: -0.4px">{{ totalTxt }}</span></div>
+    <a href="#" onClick="{{ goCheckout }}" style="height: 56px; border-radius: 999px; background: #9E1F1A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 24px; font-size: 17px; font-weight: 700"><span>{{ t.k35 }}</span><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFC531; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1410" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+  </div>
+</div>
+</sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'login', cat: 'all', pay: 'all', lang: 'en', mobile: '98765 43210', qty: { r1: 1, p1: 1, v1: 2 } };
+  }
+  componentDidMount() {
+    this.tick = setInterval(() => this.forceUpdate(), 30000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.tick);
+  }
+  i18n() {
+    return {"en": {"k0": "WEEKLY GROCERIES · SUNDAY DELIVERY", "k1": "Your week's rice, dal and vegetables. One order.", "k3": "Mobile number", "k4": "Continue with OTP", "k5": "Log in with password instead", "k6": "Delivering in Avanigadda, Challapalli, Repalle and Nagayalanka.", "k7": "Verify your number", "k8": "Enter the 6-digit code sent to +91", "k9": "Expires in 4:38", "k10": "Resend code in 0:24", "k11": "Create a password", "k12": "At least 8 characters. You'll use it with your mobile number.", "k13": "Verify and continue", "k14": "Sun 20 Dec", "k15": "Cash OK", "k16": "ADD", "k17": "Cash OK: pay cash on delivery. Sample prices for the preview.", "k18": "Review", "k19": "Your cart", "k20": "· delivery Sun 20 Dec", "k21": "away from free delivery", "k22": "Free delivery on this order", "k23": "Nothing here yet", "k24": "Browse this week's list", "k25": "Rice and pulses", "k26": "Pay now or on delivery", "k27": "CASH OK", "k28": "Vegetables", "k29": "Paid online at checkout", "k30": "ONLINE", "k31": "Items", "k32": "Delivery", "k33": "(free from ₹300, else 10%)", "k34": "Total", "k35": "Checkout", "k36": "Address and payment", "k37": "DELIVER TO", "k38": "[Customer address], Avanigadda 521121", "k39": "Edit", "k40": "DELIVERY", "k41": "Sunday 20 Dec · weekly run", "k42": "PAYMENT", "k43": "Pay all online", "k44": "UPI, card or netbanking. Nothing due at the door.", "k45": "Pay rice and pulses on delivery", "k46": "Vegetables and delivery are paid online now.", "k47": "Online now", "k48": "On delivery, cash or UPI", "k49": "Pay on delivery applies to rice and pulses only.", "k50": "due on Sunday", "k51": "Secure checkout · UPI, cards, netbanking", "k52": "Pay on delivery on Sunday", "k53": "Thank you. Your order is in.", "k54": "· confirmation sent by SMS", "k55": "ORDERS CLOSE", "k56": "Fri 18 Dec", "k57": "5:00 PM IST", "k58": "Sunday", "k59": "20 Dec", "k60": "Paid online", "k61": "Due on delivery", "k62": "Anything you order before the Friday cutoff joins this Sunday's delivery.", "k63": "Track order", "k64": "Back to shop", "k65": "ARRIVING", "k66": "Sunday, 20 Dec", "k67": "Open for changes until Fri 5:00 PM", "k68": "Call DiviMart support", "k69": "Shop", "k70": "Cart", "k71": "Orders", "k72": "to free delivery", "k73": "Free delivery unlocked", "k74": "Total incl. delivery ("}, "te": {"k0": "వారపు సరుకులు · ఆదివారం డెలివరీ", "k1": "మీ వారానికి కావాల్సిన బియ్యం, పప్పు, కూరగాయలు. ఒకే ఆర్డర్‌లో.", "k3": "మొబైల్ నంబర్", "k4": "OTP తో కొనసాగండి", "k5": "బదులుగా పాస్‌వర్డ్‌తో లాగిన్ అవ్వండి", "k6": "అవనిగడ్డ, చల్లపల్లి, రేపల్లె, నాగాయలంకలో డెలివరీ చేస్తాము.", "k7": "మీ నంబర్‌ను ధృవీకరించండి", "k8": "6 అంకెల కోడ్ పంపిన నంబర్: +91", "k9": "4:38 లో గడువు ముగుస్తుంది", "k10": "0:24 తర్వాత మళ్లీ పంపండి", "k11": "పాస్‌వర్డ్ సృష్టించండి", "k12": "కనీసం 8 అక్షరాలు. మీ మొబైల్ నంబర్‌తో పాటు దీన్ని వాడతారు.", "k13": "ధృవీకరించి కొనసాగండి", "k14": "ఆది 20 డిసెం", "k15": "నగదు సరే", "k16": "చేర్చు", "k17": "నగదు సరే: డెలివరీ సమయంలో నగదు చెల్లించవచ్చు. ధరలు నమూనా మాత్రమే.", "k18": "చూడండి", "k19": "మీ కార్ట్", "k20": "· ఆది 20 డిసెం డెలివరీ", "k21": "కొంటే ఉచిత డెలివరీ", "k22": "ఈ ఆర్డర్‌కు డెలివరీ ఉచితం", "k23": "ఇంకా ఏమీ లేవు", "k24": "ఈ వారం సరుకులు చూడండి", "k25": "బియ్యం, పప్పులు", "k26": "ఇప్పుడు లేదా డెలివరీలో చెల్లించండి", "k27": "నగదు సరే", "k28": "కూరగాయలు", "k29": "చెక్అవుట్‌లో ఆన్‌లైన్ చెల్లింపు", "k30": "ఆన్‌లైన్", "k31": "వస్తువులు", "k32": "డెలివరీ", "k33": "(₹300 పైన ఉచితం, లేకపోతే 10%)", "k34": "మొత్తం", "k35": "చెక్అవుట్", "k36": "చిరునామా, చెల్లింపు", "k37": "డెలివరీ చిరునామా", "k38": "[కస్టమర్ చిరునామా], అవనిగడ్డ 521121", "k39": "మార్చు", "k40": "డెలివరీ", "k41": "ఆదివారం 20 డిసెం · వారపు డెలివరీ", "k42": "చెల్లింపు", "k43": "మొత్తం ఆన్‌లైన్‌లో చెల్లించండి", "k44": "UPI, కార్డ్ లేదా నెట్‌బ్యాంకింగ్. డెలివరీ సమయంలో ఏమీ చెల్లించనక్కర్లేదు.", "k45": "బియ్యం, పప్పులకు డెలివరీలో చెల్లించండి", "k46": "కూరగాయలు, డెలివరీ ఛార్జీ ఇప్పుడే ఆన్‌లైన్‌లో చెల్లించాలి.", "k47": "ఇప్పుడు ఆన్‌లైన్", "k48": "డెలివరీలో, నగదు లేదా UPI", "k49": "డెలివరీలో చెల్లింపు బియ్యం, పప్పులకు మాత్రమే.", "k50": "ఆదివారం చెల్లించాలి", "k51": "సురక్షిత చెల్లింపు · UPI, కార్డులు, నెట్‌బ్యాంకింగ్", "k52": "ఆదివారం డెలివరీలో చెల్లించండి", "k53": "ధన్యవాదాలు. మీ ఆర్డర్ అందింది.", "k54": "· SMS ద్వారా నిర్ధారణ పంపాము", "k55": "ఆర్డర్లు ముగింపు", "k56": "శుక్ర 18 డిసెం", "k57": "సాయంత్రం 5:00 IST", "k58": "ఆదివారం", "k59": "20 డిసెం", "k60": "ఆన్‌లైన్‌లో చెల్లించింది", "k61": "డెలివరీలో చెల్లించాలి", "k62": "శుక్రవారం గడువులోపు ఆర్డర్ చేసినవన్నీ ఈ ఆదివారం డెలివరీలోనే వస్తాయి.", "k63": "ఆర్డర్ ట్రాక్ చేయండి", "k64": "షాప్‌కు తిరిగి", "k65": "వచ్చే రోజు", "k66": "ఆదివారం, 20 డిసెం", "k67": "శుక్ర సాయంత్రం 5:00 వరకు మార్పులు చేయవచ్చు", "k68": "DiviMart సపోర్ట్‌కు కాల్ చేయండి", "k69": "షాప్", "k70": "కార్ట్", "k71": "ఆర్డర్లు", "k72": "కొంటే ఉచిత డెలివరీ", "k73": "ఉచిత డెలివరీ వచ్చింది", "k74": "డెలివరీతో కలిపి మొత్తం ("}};
+  }
+  theme() {
+    return { on: '#9E1F1A', off: '#EADBC2', navOn: '#9E1F1A', navOff: '#6B5A4E' };
+  }
+  catalog() {
+    return [
+      { id: 'r1', cat: 'rice', name: 'Sona Masoori Rice', te: 'సోనా మసూరి బియ్యం', unit: '5 kg bag', note: 'Raw, aged 1 year', price: 34000 },
+      { id: 'r2', cat: 'rice', name: 'BPT 5204 Rice', te: 'బీపీటీ బియ్యం', unit: '10 kg bag', note: 'Bapatla, fine grain', price: 62000 },
+      { id: 'r3', cat: 'rice', name: 'Sona Masoori Rice', te: 'సోనా మసూరి బియ్యం', unit: '25 kg bag', note: 'Family pack', price: 152500 },
+      { id: 'p1', cat: 'pulses', name: 'Toor Dal', te: 'కందిపప్పు', unit: '1 kg', note: 'Unpolished', price: 16000 },
+      { id: 'p2', cat: 'pulses', name: 'Moong Dal', te: 'పెసరపప్పు', unit: '1 kg', note: 'Split, yellow', price: 13000 },
+      { id: 'p3', cat: 'pulses', name: 'Urad Dal', te: 'మినపప్పు', unit: '1 kg', note: 'For idli and dosa', price: 14000 },
+      { id: 'v1', cat: 'veg', name: 'Tomato', te: 'టమాటా', unit: '1 kg', note: 'Country, firm', price: 3000 },
+      { id: 'v2', cat: 'veg', name: 'Onion', te: 'ఉల్లిపాయలు', unit: '1 kg', note: 'Medium size', price: 4000 },
+      { id: 'v3', cat: 'veg', name: 'Brinjal', te: 'వంకాయ', unit: '500 g', note: 'Purple, small', price: 2500 },
+      { id: 'v4', cat: 'veg', name: 'Green Chilli', te: 'పచ్చిమిర్చి', unit: '250 g', note: 'Medium hot', price: 1500 },
+      { id: 'v5', cat: 'veg', name: 'Ladies Finger', te: 'బెండకాయ', unit: '500 g', note: 'Tender', price: 3000 }
+    ];
+  }
+  renderVals() {
+    const s = this.state;
+    const fmt = (p) => '₹' + Math.round(p / 100).toLocaleString('en-IN');
+    const go = (screen) => () => this.setState({ screen, sheet: false });
+    const setQty = (id, n) => this.setState({ qty: Object.assign({}, s.qty, { [id]: Math.max(0, Math.min(20, n)) }) });
+    const TE = s.lang === 'te';
+    const teUnit = (u) => u.replace(' kg bag', ' కేజీల బ్యాగ్').replace(' kg', ' కేజీ').replace(' g', ' గ్రా');
+    const catNames = { rice: 'Rice', pulses: 'Pulses', veg: 'Vegetables' };
+    const catTe = { rice: 'బియ్యం', pulses: 'పప్పులు', veg: 'కూరగాయలు' };
+    const all = this.catalog().map((p) => {
+      const q = s.qty[p.id] || 0;
+      return Object.assign({}, p, {
+        qty: q, inCart: q > 0, notInCart: q === 0, priceTxt: fmt(p.price), lineTxt: fmt(p.price * q),
+        cod: p.cat !== 'veg', prepaid: p.cat === 'veg',
+        isRice: p.cat === 'rice', isPulses: p.cat === 'pulses', isVeg: p.cat === 'veg',
+        dname: s.lang === 'te' ? p.te : p.name, dsub: s.lang === 'te' ? teUnit(p.unit) : p.unit + ' · ' + p.note,
+        artTomato: p.id === 'v1', artOnion: p.id === 'v2', artBrinjal: p.id === 'v3', artChilli: p.id === 'v4', artOkra: p.id === 'v5',
+        catLabel: catNames[p.cat], catTe: catTe[p.cat],
+        add: () => setQty(p.id, 1), inc: () => setQty(p.id, q + 1), dec: () => setQty(p.id, q - 1),
+        remove: () => setQty(p.id, 0)
+      });
+    });
+    const products = s.cat === 'all' ? all : all.filter((p) => p.cat === s.cat);
+    const cats = [
+      { id: 'all', label: 'All', te: 'అన్నీ' },
+      { id: 'rice', label: 'Rice', te: 'బియ్యం' },
+      { id: 'pulses', label: 'Pulses', te: 'పప్పులు' },
+      { id: 'veg', label: 'Vegetables', te: 'కూరగాయలు' }
+    ].map((c) => Object.assign({}, c, {
+      dlabel: s.lang === 'te' ? c.te : c.label, active: s.cat === c.id, inactive: s.cat !== c.id,
+      isAll: c.id === 'all', isRice: c.id === 'rice', isPulses: c.id === 'pulses', isVeg: c.id === 'veg', artTomato: c.id === 'veg',
+      count: c.id === 'all' ? all.length : all.filter((p) => p.cat === c.id).length,
+      pick: () => this.setState({ cat: c.id })
+    }));
+    const cartItems = all.filter((p) => p.qty > 0);
+    const cartCount = cartItems.reduce((n, p) => n + p.qty, 0);
+    const sub = cartItems.reduce((n, p) => n + p.price * p.qty, 0);
+    const codSub = cartItems.filter((p) => p.cod).reduce((n, p) => n + p.price * p.qty, 0);
+    const onSub = sub - codSub;
+    const FREE_AT = 30000;
+    const fee = sub === 0 || sub >= FREE_AT ? 0 : Math.round(sub * 0.1 / 100) * 100;
+    const total = sub + fee;
+    const hasCod = codSub > 0;
+    const hasVeg = onSub > 0;
+    const pay = hasCod ? s.pay : 'all';
+    let now = total;
+    let door = 0;
+    if (pay === 'split') {
+      now = hasVeg ? onSub + fee : 0;
+      door = hasVeg ? codSub : codSub + fee;
+    }
+    const T = this.theme();
+    const splitNow = hasVeg ? onSub + fee : 0;
+    const splitDoor = hasVeg ? codSub : codSub + fee;
+    const gap = Math.max(0, FREE_AT - sub);
+    const pct = Math.min(100, Math.round((sub / FREE_AT) * 100));
+    const steps = [
+      { label: TE ? 'ఆర్డర్ చేశారు' : 'Order placed', sub: TE ? 'ఆది 13 డిసెం, సా. 6:42' : 'Sun 13 Dec, 6:42 PM', state: 'done' },
+      { label: TE ? 'ఆర్డర్లు ముగింపు' : 'Orders close', sub: TE ? 'శుక్ర 18 డిసెం, సా. 5:00 IST' : 'Fri 18 Dec, 5:00 PM IST', state: 'current' },
+      { label: TE ? 'స్టోర్‌లో ప్యాకింగ్' : 'Packed at store', sub: TE ? 'శని 19 డిసెం' : 'Sat 19 Dec', state: 'next' },
+      { label: TE ? 'డెలివరీకి బయలుదేరింది' : 'Out for delivery', sub: TE ? 'ఆది 20 డిసెం, ఉదయం' : 'Sun 20 Dec, morning run', state: 'next' },
+      { label: TE ? 'డెలివరీ అయింది' : 'Delivered', sub: TE ? 'ఆది 20 డిసెం' : 'Sun 20 Dec', state: 'next' }
+    ].map((st, i, arr) => Object.assign({}, st, {
+      done: st.state === 'done', current: st.state === 'current', upcoming: st.state === 'next',
+      notLast: i < arr.length - 1, num: String(i + 1)
+    }));
+    const msLeft = Date.parse('2026-12-18T11:30:00Z') - Date.now();
+    const mins = Math.max(0, Math.floor(msLeft / 60000));
+    const dd = Math.floor(mins / 1440), hh = Math.floor((mins % 1440) / 60), mm = mins % 60;
+    const cutoffLeft = TE ? (mins === 0 ? 'ఆర్డర్లు ముగిశాయి' : dd > 0 ? dd + 'రో ' + hh + 'గం మిగిలింది' : hh + 'గం ' + mm + 'ని మిగిలింది') : (mins === 0 ? 'Orders closed' : dd > 0 ? dd + 'd ' + hh + 'h left' : hh + 'h ' + mm + 'm left');
+    return {
+      cutoffLeft, t: Object.assign({}, this.i18n().en, TE ? this.i18n().te : {}),
+      sheetOpen: !!s.sheet, openSheet: () => this.setState({ sheet: true }), closeSheet: () => this.setState({ sheet: false }),
+      codItems: cartItems.filter((p) => p.cod), onlineItems: cartItems.filter((p) => !p.cod),
+      payCta: TE ? (now > 0 ? fmt(now) + ' చెల్లించండి' : 'ఆర్డర్ చేయండి') : (now > 0 ? 'Pay ' + fmt(now) : 'Place order'),
+      navCartCta: cartCount > 0 && s.screen !== 'cart', navCartPlain: cartCount === 0 && s.screen !== 'cart',
+      isLogin: s.screen === 'login', isOtp: s.screen === 'otp', isHome: s.screen === 'home',
+      isCart: s.screen === 'cart', isCheckout: s.screen === 'checkout', isDone: s.screen === 'done',
+      isTrack: s.screen === 'track',
+      goLogin: go('login'), goOtp: go('otp'), goHome: go('home'), goCart: go('cart'),
+      goCheckout: go('checkout'), goDone: go('done'), goTrack: go('track'),
+      mobile: s.mobile, onMobile: (e) => this.setState({ mobile: e.target.value }),
+      isTe: s.lang === 'te', isEn: s.lang !== 'te',
+      setEn: () => this.setState({ lang: 'en' }), setTe: () => this.setState({ lang: 'te' }),
+      heroArt: [all[0], all[3], all[6], all[8]], cats, products, cartItems, cartCount: String(cartCount), cartLabel: TE ? cartCount + (cartCount === 1 ? ' వస్తువు' : ' వస్తువులు') : (cartCount === 1 ? '1 item' : cartCount + ' items'), hasItems: cartCount > 0, cartEmpty: cartCount === 0,
+      subtotalTxt: fmt(sub), feeTxt: fee === 0 ? (TE ? 'ఉచితం' : 'FREE') : fmt(fee), feeFree: fee === 0 && sub > 0, feePaid: fee > 0,
+      totalTxt: fmt(total), gapTxt: fmt(gap), showGap: gap > 0 && sub > 0, freeUnlocked: sub >= FREE_AT,
+      progressPct: pct + '%',
+      codSubTxt: fmt(codSub), onSubTxt: fmt(onSub), hasCod, noCod: !hasCod, hasVeg, noVeg: !hasVeg,
+      payAll: pay === 'all', paySplit: pay === 'split',
+      pickAll: () => this.setState({ pay: 'all' }), pickSplit: () => { if (hasCod) this.setState({ pay: 'split' }); },
+      nowTxt: fmt(now), doorTxt: fmt(door), payNow: now > 0, payNothingNow: now === 0, hasDoor: door > 0,
+      payBtnLabel: now > 0 ? 'Pay ' + fmt(now) + ' with UPI' : 'Place order',
+      steps,
+      splitNowTxt: fmt(splitNow), splitDoorTxt: fmt(splitDoor),
+      payAllBorder: pay === 'all' ? T.on : T.off, paySplitBorder: pay === 'split' ? T.on : T.off,
+      showNav: s.screen === 'home' || s.screen === 'track',
+      navHomeColor: s.screen === 'home' ? T.navOn : T.navOff, navCartColor: s.screen === 'cart' ? T.navOn : T.navOff,
+      navHomeOn: s.screen === 'home', navHomeOff: s.screen !== 'home', navCartOn: s.screen === 'cart', navCartOff: s.screen !== 'cart',
+      navTrackOn: s.screen === 'track', navTrackOff: s.screen !== 'track',
+      navTrackColor: s.screen === 'track' ? T.navOn : T.navOff,
+      orderId: 'DM-2051-0427', cutoffTxt: 'Fri 18 Dec, 5:00 PM', deliveryTxt: 'Sunday 20 Dec'
+    };
+  }
+}
+
+</script>
+</body>
+</html>
