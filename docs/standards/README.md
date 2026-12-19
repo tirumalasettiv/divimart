@@ -22,7 +22,7 @@ folder and the architecture doc disagree, fix one of them in the same PR.
 | [invora-differences.md](invora-differences.md) | what was changed or dropped from Invora, and why |
 
 The first six load into Claude Code automatically, through links in `.claude/rules/`, when it works on
-the files listed under `paths` at the top of each. See [claude-files.md](../claude-files.md).
+the files listed under `paths` at the top of each. See [rules-files.md](../rules-files.md).
 
 ## Non-negotiables (hold everywhere, even without opening a file)
 

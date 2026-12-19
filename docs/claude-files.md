@@ -17,28 +17,15 @@ Files marked "at launch" are listed in the order Claude reads them.
 | `apps/web/CLAUDE.md` | Web app commands, structure and rules | When Claude first opens or edits a file in `apps/web` | Yes |
 | `apps/api/CLAUDE.md` | API and worker commands, structure and rules | When Claude first opens or edits a file in `apps/api` | Yes |
 | `apps/api/alembic/CLAUDE.md` | Database status and migration approach | When Claude first opens or edits a file in `apps/api/alembic` | Yes |
-| `.claude/rules/*.md` | Coding standards, see below | When Claude first opens or edits a matching file | Yes |
+| `.claude/rules/*.md` | Coding standards, see [rules-files.md](rules-files.md) | When Claude first opens or edits a matching file | Yes |
 
 This assumes Claude Code is started at the repository root. Started inside `apps/api`, it loads both
 the root files and `apps/api/CLAUDE.md` at launch.
 
 ### Coding standards
 
-The files in `.claude/rules/` are symlinks (shortcuts) to `docs/standards/`, so there is one copy to
-edit. The `paths` list at the top of each standard decides when it loads.
-
-| Standard | Loads for |
-| --- | --- |
-| `naming.md` | Any TypeScript or Python file in `apps`, and the web text files |
-| `frontend.md` | Everything in `apps/web` |
-| `backend-python.md` | Python files in `apps/api` |
-| `api-design.md` | Routers, schemas, `main.py`, the shared API files in `core` and the generated web client |
-| `database.md` | Models, repositories, services and migrations |
-| `testing.md` | Everything in a `tests` folder in `apps` |
-
-A brand-new file can load its standard only as it is first written, so the `CLAUDE.md` files also
-link to the standards. The other files in `docs/standards/` are reference material and never load
-automatically.
+The files in `.claude/rules/` are symlinks (shortcuts) to `docs/standards/`. Each one loads only for
+matching files; [rules-files.md](rules-files.md) lists every rules file and its trigger.
 
 ### Similar names that work differently
 
@@ -74,11 +61,25 @@ To avoid conflicts here:
 ### Guidance, not enforcement
 
 These files guide Claude but do not enforce anything. Something that must never happen needs a hook
-(a script that runs before an action and can block it) or a permission setting.
+(a script that runs around an action and can block it) or a permission setting.
+
+### Hooks in this project
+
+Set up in `.claude/settings.json`, with the scripts in `.claude/hooks/`. For every kind of hook, with
+examples, see [hook-types.md](hook-types.md).
+
+| Hook | Runs | What it does |
+| --- | --- | --- |
+| `guard_commands.py` | Before each Bash command | Asks the owner before a force-push, skipped git checks, `terraform apply` or `destroy`, dropped or emptied tables, `alembic downgrade base`, or deleting Docker data |
+| `check_edited_file.py` | After Claude edits or creates a file with its Edit or Write tool | Formats the file, then reports lint findings to Claude without fixing them |
+
+The guard catches ordinary mistakes. It cannot see a command hidden inside a script, and neither hook
+affects commands typed in a normal terminal.
 
 ## Useful commands
 
 | Command | What it does |
 | --- | --- |
+| `/hooks` | Shows the active hooks |
 | `/memory` | Lists the instruction files and opens them for editing |
 | `/doctor prompt-audit` | Looks for outdated or conflicting instructions and suggests fixes |
