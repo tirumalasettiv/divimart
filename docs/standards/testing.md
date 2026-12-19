@@ -1,3 +1,8 @@
+---
+paths:
+  - "apps/**/tests/**"
+---
+
 # Testing conventions
 
 Adapted from Invora's `.claude/rules/testing.md`. Test locations follow DiviMart's
@@ -41,14 +46,14 @@ Screenshots and debug artefacts go to a gitignored `temp/` folder, cleared befor
 - A test fails if any route lacks a role dependency (architecture rule).
 - Money tests assert exact integer paise, never approximate equality.
 - Integration tests cover what offline tests can't: migrations applying to a real Postgres, check
-  constraints, partial unique indexes, `SKIP LOCKED` behaviour, the append-only audit trigger.
+  constraints, partial unique indexes, `SKIP LOCKED` behaviour, the insert-only audit log.
 
 ## End-to-end specifics
 
-- E2E runs only against a throwaway database. A reset script refuses to run unless `ENV` is local or
-  test **and** an explicit `ALLOW_DB_RESET=true` is set; it never runs against staging or prod.
+- E2E runs only against a throwaway database. A reset script refuses to run unless `APP_ENV` is
+  `dev` **and** an explicit `ALLOW_DB_RESET=true` is set; it never runs against staging or prod.
 - Personas (customer, admin, rider) come from seeded test users; any test-only login shortcut is
-  honoured only when `ENV` is local or test, and no screen exposes it.
+  honoured only when `APP_ENV` is `dev`, and no screen exposes it.
 - Split read-only tests (parallel against the seed) from write tests (each claims its own records).
 - Default viewport is a mid-range Android phone (for example 360×800); run admin flows at desktop
   size as well.

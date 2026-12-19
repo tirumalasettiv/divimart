@@ -16,7 +16,7 @@ cd apps/api && uv run uvicorn divimart.main:create_app --factory --reload   # AP
 ```
 
 API docs are at <http://localhost:8000/api/v1/docs>. Test and check commands are in
-[CLAUDE.md](CLAUDE.md).
+[apps/web/CLAUDE.md](apps/web/CLAUDE.md) and [apps/api/CLAUDE.md](apps/api/CLAUDE.md).
 
 ## Find your way around
 
@@ -28,6 +28,7 @@ API docs are at <http://localhost:8000/api/v1/docs>. Test and check commands are
 | How to write the code | [docs/standards/](docs/standards/README.md) |
 | Why a technical choice was made | [docs/adr/](docs/adr/) |
 | What the app should look like | [docs/design/](docs/design/README.md) |
+| Which files guide Claude Code, and when they load | [docs/claude-files.md](docs/claude-files.md) |
 | Product and payment rules at a glance | [MEMORY.md](MEMORY.md) |
 | Current state and next steps | [scratchpad.md](scratchpad.md) |
 

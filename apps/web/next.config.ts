@@ -5,7 +5,7 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
-  // Stops `next dev` writing its own AGENTS.md; this repo's rules live in the root CLAUDE.md.
+  // Stops `next dev` writing its own AGENTS.md; this repo's rules live in its CLAUDE.md files.
   agentRules: false,
   experimental: { agentUpgrade: false },
 };

@@ -15,7 +15,7 @@ Source: the Invora repository at commit `7802cf7` (read-only). Files read: root 
 | Timestamps in UTC | `timestamptz` everywhere, `datetime.now(UTC)`, no naive datetimes | Same. DiviMart adds IST only for display and the weekly cutoff. |
 | Secrets in env vars only | One root `.env` from `.env.example`, real env vars when deployed | Same, kept. |
 | Roles enforced server-side | Authorization as a FastAPI dependency; UI gating is UX | Same, kept. |
-| Admin and money actions audited | `audit_event` append-only via trigger, written in the same transaction | Same, kept (as `audit_log`, the architecture's name). |
+| Admin and money actions audited | `audit_event` append-only via trigger, written in the same transaction | Same principle (as `audit_log`), enforced by an insert-only database role instead of a trigger. |
 | Ask before destructive actions | Never deploy or reset DB without being asked | Same, kept. |
 
 ## Stack differences: rule changed for DiviMart
@@ -53,6 +53,7 @@ Source: the Invora repository at commit `7802cf7` (read-only). Files read: root 
   value, no persona impersonation via the role switcher, multi-currency FX.
 - **"Where the design fails WCAG AA, match the design and note the exception."** Not carried over:
   DiviMart has no fixed external design to match, so the target is plain WCAG 2.1 AA.
-- **`SCRATCHPAD.md` status file and the per-path `.claude/rules` layout.** These are how Invora
-  organizes instructions for Claude Code, not coding standards. `tooling.md` suggests mirroring the
+- **`SCRATCHPAD.md` status file.** This is how Invora organizes its work, not a coding standard. The
+  per-path `.claude/rules` layout is used here too: see [claude-files.md](../claude-files.md).
+  `tooling.md` suggests mirroring the
   `settings.json` deny/ask idea once DiviMart has a `CLAUDE.md`.

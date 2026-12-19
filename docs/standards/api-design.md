@@ -1,3 +1,12 @@
+---
+paths:
+  - "apps/api/src/divimart/**/{router,schemas}.py"
+  - "apps/api/src/divimart/main.py"
+  - "apps/api/src/divimart/core/{deps,errors,health}.py"
+  - "apps/web/src/lib/api/**"
+  - "packages/api-contract/**"
+---
+
 # API design and the contract
 
 Applies to every `router.py`, `schemas.py`, `main.py`, `core/deps.py` and the web app's generated
@@ -23,9 +32,10 @@ is versioned under `/api/v1` and returns RFC 9457 problem+json errors, both per
 - `GET` reads and never writes. `POST` creates or performs an action. `PUT` replaces, `PATCH`
   partially updates, `DELETE` removes.
 - **A state transition is an action sub-resource**, not a `PATCH status`:
-  `POST /orders/{order_id}/cancel`, `POST /delivery-stops/{stop_id}/deliver`,
-  `POST /customers/{customer_id}/cod-defaulter` (flag) and `DELETE` on the same path (clear). The
-  state machine decides legality.
+  `POST /orders/{order_id}/cancel`, `POST /rider/stops/{stop_id}/outcome`,
+  `POST /admin/slots/{slot_id}/close`. The state machine decides legality. The COD-defaulter flag is
+  not a state: an admin sets or clears it, with a reason, through
+  `PATCH /admin/customers/{customer_id}`.
 - Handlers are `async def verb_noun` (`list_products`, `place_order`, `mark_stop_failed`).
 - An endpoint a screen reads for another role's context gets its own narrowly scoped route, not a
   wider grant (the rider manifest shows the COD-defaulter flag through the manifest route, not by
@@ -78,8 +88,8 @@ with a different body is a 409.
 
 ## Authorization
 
-- Gate with `dependencies=[Depends(require_role(Role.ADMIN))]`, **wrapped in `Depends`**: a bare
-  `require_role(...)` in the list silently does nothing (an Invora trap).
+- Gate with `dependencies=[Depends(require_roles(Role.ADMIN))]`, **wrapped in `Depends`**: a bare
+  `require_roles(...)` in the list silently does nothing (an Invora trap).
 - Ownership checks (a customer reads only their own orders, a rider only their own batch) are in the
   service query, not after the fetch.
 - A new role grant is a two-file change: the grants table and its line-by-line copy in the

@@ -1,3 +1,8 @@
+---
+paths:
+  - "apps/web/**"
+---
+
 # Frontend conventions (Next.js App Router, React, TypeScript strict, Tailwind)
 
 Applies to `apps/web/**`. Adapted from Invora's `.claude/rules/frontend.md` and `apps/web/CLAUDE.md`.
@@ -84,8 +89,8 @@ for reads.
 - Design for 360 px wide first; check 320 px. Touch targets at least 44×44 px.
 - The rider view must work offline: actions go into the IndexedDB queue (`lib/offline/`) with their
   idempotency key and `client_recorded_at`, and replay in order when back online.
-- The service worker never caches authenticated API responses that contain personal data beyond
-  what the offline rider flow needs; cached manifests are cleared on sign-out.
+- The service worker never caches pages or API responses. P2-RID-01 needs the rider's stop list to
+  open offline; how to store it is decided there, and it must be cleared on sign-out.
 
 ## Accessibility
 

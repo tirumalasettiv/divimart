@@ -1,3 +1,9 @@
+---
+paths:
+  - "apps/api/**/*.py"
+  - "apps/api/pyproject.toml"
+---
+
 # Python backend conventions (FastAPI, async SQLAlchemy 2, Pydantic v2)
 
 Applies to `apps/api/**`. Adapted from Invora's `.claude/rules/backend-python.md` and
@@ -44,8 +50,8 @@ Each module under `src/divimart/modules/<name>/` follows the same shape:
 - **Modules talk to each other only through `service.py` functions**, never through another
   module's models, repository or tables (architecture rule).
 - External systems (Razorpay, MSG91, S3) live in `integrations/` behind a `Protocol`, with a real
-  client and a local fake selected by config, and report themselves in `GET /api/v1/health`. SDK
-  types never leak past the protocol.
+  client and a local fake selected by config. SDK types never leak past the protocol.
+- `GET /api/v1/healthz` says the process is alive; `GET /api/v1/readyz` checks Postgres and Valkey.
 - Shared plumbing (config, db session, security, errors, logging, money, time, i18n) lives in
   `core/`.
 
@@ -104,10 +110,10 @@ Each module under `src/divimart/modules/<name>/` follows the same shape:
 
 ## Security baseline
 
-- Authorization is a dependency (`Depends(require_role(Role.ADMIN))`), never an `if role == …`
+- Authorization is a dependency (`Depends(require_roles(Role.ADMIN))`), never an `if role == …`
   inside a handler. A route without a role dependency fails a CI test.
 - No SQL built by string formatting from request data: SQLAlchemy expressions or bound parameters.
 - Passwords: Argon2id. OTPs: hashed at rest, short expiry, attempt limits, resend cooldown,
   per-number and per-IP rate limits. Razorpay: verify signatures server-side; never trust a
   client-reported payment status.
-- Any dev-only auth bypass must be refused outright when `ENV=prod`; never widen that guard.
+- Any dev-only auth bypass must be refused outright when `APP_ENV=prod`; never widen that guard.
