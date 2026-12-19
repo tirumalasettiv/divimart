@@ -496,7 +496,7 @@ CREATE TABLE payment (
   amount_paise bigint NOT NULL CHECK (amount_paise >= 0),
   razorpay_order_id text UNIQUE, razorpay_payment_id text UNIQUE,
   cod_collected_paise bigint, cod_mode text CHECK (cod_mode IN ('cash','upi')),
-  collected_by uuid REFERENCES app_user(id), captured_at timestamptz
+  collected_by_id uuid REFERENCES app_user(id), captured_at timestamptz
 );
 
 CREATE TABLE refund (
@@ -507,7 +507,7 @@ CREATE TABLE refund (
   destination text NOT NULL CHECK (destination IN ('source','upi_id')),  -- COD refunds go to a UPI ID
   upi_vpa text, razorpay_refund_id text UNIQUE,
   status text NOT NULL CHECK (status IN ('requested','processing','processed','failed')),
-  idempotency_key text NOT NULL UNIQUE, requested_by uuid REFERENCES app_user(id)
+  idempotency_key text NOT NULL UNIQUE, requested_by_id uuid REFERENCES app_user(id)
 );
 
 CREATE TABLE webhook_event (
@@ -563,7 +563,7 @@ CREATE TABLE cod_handover (
   expected_paise bigint NOT NULL, cash_received_paise bigint NOT NULL, upi_received_paise bigint NOT NULL,
   variance_paise bigint GENERATED ALWAYS AS
     (cash_received_paise + upi_received_paise - expected_paise) STORED,
-  received_by uuid NOT NULL REFERENCES app_user(id), note text
+  received_by_id uuid NOT NULL REFERENCES app_user(id), note text
 );
 
 CREATE TABLE audit_log (
