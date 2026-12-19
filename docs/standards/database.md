@@ -1,3 +1,10 @@
+---
+paths:
+  - "apps/api/alembic/**"
+  - "apps/api/src/divimart/**/{models,repository,service}.py"
+  - "apps/api/src/divimart/core/db*.py"
+---
+
 # Database conventions (PostgreSQL, SQLAlchemy 2 async, Alembic)
 
 Applies to every `models.py`, `repository.py`, `service.py` and `apps/api/alembic/**`. Adapted from
@@ -36,7 +43,7 @@ Invora's `.claude/rules/database.md`, `db/base.py`, `db/types.py` and `/db-migra
 - **Enforce invariants in the database**: `NOT NULL`, `CHECK`, unique and partial unique indexes.
   Examples: `CHECK (price_paise > 0 AND price_paise <= mrp_paise)`,
   `CHECK (total_paise = subtotal_paise + delivery_fee_paise)`, a partial unique index for one
-  default address per user (`WHERE is_default AND deleted_at IS NULL`), `UNIQUE (mobile_number)`.
+  default address per user (`WHERE is_default AND deleted_at IS NULL`), `UNIQUE (mobile_e164)`.
 - **Money is `BIGINT` paise, column suffix `_paise`, with a `CHECK (… >= 0)`** (or `> 0` where zero
   is meaningless). No currency column: DiviMart is INR-only (Invora stores minor units plus a
   currency because it is multi-currency). Never `float`, `real` or `numeric` money.
@@ -45,9 +52,10 @@ Invora's `.claude/rules/database.md`, `db/base.py`, `db/types.py` and `/db-migra
   even when two tables share it. Never inline an enum on a column.
 - **A table may not share a name with an enum type**: every table creates a composite type of the
   same name. That is why Invora's join table is `user_role_assignment`, not `user_role`.
-- Flags that drive business rules are data, not code: `category.cod_eligible` /
-  `product.cod_eligible` (boolean), `customer_profile.is_cod_defaulter` with reason, set by and set
-  at; every change also writes an audit row.
+- Flags that drive business rules are data, not code: `category.cod_eligible`
+  (boolean), `product.cod_eligible_override` (null inherits the category) and
+  `customer_profile.cod_defaulter`. Each defaulter change writes a `cod_flag_event` row with its
+  reason, actor and time, plus an audit row.
 - Soft delete only where history must survive (addresses referenced by orders): `deleted_at
   timestamptz`, and partial indexes exclude deleted rows.
 - Personal data (mobile numbers, addresses) lives in as few tables as possible so DPDP erasure and
@@ -63,8 +71,10 @@ Invora's `.claude/rules/database.md`, `db/base.py`, `db/types.py` and `/db-migra
 - No N+1 queries. Batch with `IN (...)` or a join.
 - Keyset (cursor) pagination, not `OFFSET`, on growing tables.
 - Queues and claims use `SELECT … FOR UPDATE SKIP LOCKED`. Stock reservation uses a single
-  conditional `UPDATE … SET stock = stock - :qty WHERE id = :id AND stock >= :qty` (or a row lock),
-  never read-then-write in Python.
+  conditional `UPDATE product_variant SET reserved_qty = reserved_qty + :qty WHERE id = :id AND
+  stock_qty - reserved_qty >= :qty`, never read-then-write in Python; zero rows updated means
+  `out_of_stock`. Packing turns the reservation into a `stock_qty` decrement; cancel and expiry
+  release it. Every change also writes a `stock_movement` row.
 - Sums of money are `SUM(..._paise)` in SQL or `sum()` of ints in Python. Single currency, so no
   conversion step (Invora's cross-currency rule doesn't apply).
 - Weekly schedule queries compare `timestamptz` columns; convert IST boundaries to UTC in
@@ -74,8 +84,8 @@ Invora's `.claude/rules/database.md`, `db/base.py`, `db/types.py` and `/db-migra
 
 - The router owns the transaction and calls `commit()` once. `audit.record()` and job deferral never
   commit, so the change, its audit row and its job commit together or not at all.
-- `audit_log` is **append-only**, enforced by a Postgres trigger that rejects `UPDATE` and `DELETE`.
-  Never write a migration that updates or deletes audit rows.
+- `audit_log` is **append-only**, enforced by privileges: the app's database role has only `INSERT`
+  and `SELECT` on it. Never write a migration that updates or deletes audit rows.
 - Every status change goes through the module's state machine; never assign a status column
   directly.
 

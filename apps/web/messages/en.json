@@ -1,0 +1,18 @@
+{
+  "app": {
+    "name": "DiviMart",
+    "description": "Rice, pulses and vegetables delivered to your door every Sunday"
+  },
+  "home": {
+    "welcome": {
+      "tagline": "Rice, pulses and vegetables for your home",
+      "schedule": "Order by Friday 5 PM, delivered on Sunday"
+    }
+  },
+  "offline": {
+    "page": {
+      "title": "You are offline",
+      "hint": "Check your connection and try again."
+    }
+  }
+}

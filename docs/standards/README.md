@@ -21,6 +21,9 @@ folder and the architecture doc disagree, fix one of them in the same PR.
 | [tooling.md](tooling.md) | reference configs (ruff, mypy, tsconfig, ESLint, Prettier, pre-commit, CI) to adopt when scaffolding |
 | [invora-differences.md](invora-differences.md) | what was changed or dropped from Invora, and why |
 
+The first six load into Claude Code automatically, through links in `.claude/rules/`, when it works on
+the files listed under `paths` at the top of each. See [rules-files.md](../rules-files.md).
+
 ## Non-negotiables (hold everywhere, even without opening a file)
 
 1. **Money is integer paise (`bigint`), never float, never `numeric`, never a formatted string.**

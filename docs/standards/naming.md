@@ -1,3 +1,9 @@
+---
+paths:
+  - "apps/**/*.{ts,tsx,py}"
+  - "apps/web/messages/*.json"
+---
+
 # Naming conventions
 
 One reference for every name in the codebase. Each row says where the rule came from: **Invora**
@@ -25,11 +31,11 @@ architecture or project instructions.
 
 | Thing | Convention | Example | Source |
 |---|---|---|---|
-| Modules, packages, functions, variables | `snake_case` | `services.py`, `place_order` | Invora |
-| Classes | PascalCase | `OrderService`, `CodNotAllowed` | Invora |
+| Modules, packages, functions, variables | `snake_case` | `service.py`, `place_order` | Invora |
+| Classes | PascalCase | `OrderStatus`, `CodNotAllowed` | Invora |
 | Module constants | `UPPER_SNAKE` | `OTP_TTL_SECONDS` | Invora |
 | Private to a module | leading `_` | `_hash_otp` | Invora |
-| Enums | `StrEnum`, PascalCase class, `UPPER_SNAKE` members whose value equals the name | `OrderStatus.OUT_FOR_DELIVERY = "OUT_FOR_DELIVERY"` | Invora |
+| Enums | `StrEnum`, PascalCase class, `UPPER_SNAKE` members whose value is the lowercase name stored in Postgres | `OrderStatus.OUT_FOR_DELIVERY = "out_for_delivery"` | Adapted |
 | Route handlers | `async def verb_noun` (becomes the TS SDK function name) | `list_products`, `cancel_order` | Invora |
 | Pydantic request bodies | `XxxIn` / `XxxRequest`; partial update `XxxUpdate` | `OrderIn`, `AddressUpdate` | Invora |
 | Pydantic responses | `XxxOut`; lists `Page[XxxOut]` | `OrderOut`, `Page[ProductOut]` | Invora |
@@ -44,13 +50,13 @@ architecture or project instructions.
 | Thing | Convention | Example | Source |
 |---|---|---|---|
 | Base path | versioned `/api/v1` | `/api/v1/orders` | DiviMart (Invora is unversioned) |
-| Resources | plural nouns, kebab-case | `/delivery-slots`, `/cod-handovers` | Invora |
+| Resources | plural nouns, kebab-case | `/orders`, `/packing-slips` | Invora |
 | Path ids | `{resource_id}` | `/orders/{order_id}/items` | Invora |
 | State transitions | action sub-resource, `POST` | `POST /orders/{order_id}/cancel` | Invora |
 | JSON fields | `snake_case` | `delivery_fee_paise`, `cutoff_at` | DiviMart |
 | Money fields | suffix `_paise`, integer | `total_paise: 45000` | DiviMart |
 | Time fields | suffix `_at`, ISO 8601 UTC | `placed_at: "2026-12-18T10:15:00Z"` | DiviMart |
-| Date-only fields | suffix `_on`, `YYYY-MM-DD` in IST | `delivery_on: "2026-12-20"` | Adapted |
+| Date-only fields | suffix `_date` (or `_start`), `YYYY-MM-DD` in IST | `delivery_date: "2026-12-20"`, `week_start` | DiviMart |
 | Booleans | `is_` / `has_` / `can_` prefix, or an adjective already boolean | `is_default`, `cod_eligible` | Adapted |
 | Error codes | `snake_case` stable code in problem+json | `slot_closed`, `cod_not_allowed` | DiviMart |
 
@@ -61,7 +67,7 @@ architecture or project instructions.
 | Tables | singular `snake_case` | `product_variant`, `delivery_stop` | Invora |
 | Reserved words | prefix to avoid them | `app_user`, `customer_order` (not `user`, `order`) | Invora + DiviMart |
 | Join tables | `<a>_<b>` or a domain noun; never the same name as an enum type | `user_role_assignment` | Invora |
-| Columns | `snake_case` | `mobile_number` | Invora |
+| Columns | `snake_case` | `mobile_e164` | Invora |
 | Primary key | `id uuid` (UUID v7) | `id` | Adapted |
 | Foreign keys | `<referenced_table>_id` (or a role name + `_id`) | `order_id`, `rider_id`, `collected_by_id` | Invora |
 | Money | `bigint`, suffix `_paise`, `CHECK (… >= 0)` | `unit_price_paise` | DiviMart |
@@ -70,7 +76,7 @@ architecture or project instructions.
 | Enum types | singular `snake_case`, declared once | `order_status`, `payment_method` | Invora |
 | Primary key constraint | `pk_<table>` | `pk_customer_order` | Invora |
 | Foreign key constraint | `fk_<table>_<column>_<referred_table>` | `fk_order_item_order_id_customer_order` | Invora |
-| Unique constraint | `uq_<table>_<columns>` | `uq_app_user_mobile_number` | Invora |
+| Unique constraint | `uq_<table>_<columns>` | `uq_app_user_mobile_e164` | Invora |
 | Check constraint | `ck_<table>_<name>` | `ck_customer_order_total_matches` | Invora |
 | Indexes | `ix_<table>_<columns>`; purpose-named composites `ix_<table>_<purpose>` | `ix_customer_order_slot_status` | Invora |
 | Migration files | `NNNN_snake_description.py`, `revision` = file stem | `0004_cod_defaulter_flag.py` | Invora |
