@@ -3,7 +3,22 @@
 Online grocery staples for Avanigadda, Nizampatnam, Repalle and Nagayalanka, ordered during the week
 and delivered on Sunday. Next.js PWA, FastAPI, PostgreSQL, AWS Mumbai.
 
-There is no application code yet; Phase 0 starts when the owner gives the go-ahead.
+It is a proof of concept for now: everything is built and tested on a laptop, with no cloud services.
+
+## Run it
+
+Needs Python 3.13, `uv`, Node 24 and `pnpm`.
+
+```sh
+cp .env.example .env       # then set APP_ENV=dev
+pnpm install && pnpm dev   # web app on http://localhost:3000
+cd apps/api && uv run uvicorn divimart.main:create_app --factory --reload   # API on :8000
+```
+
+API docs are at <http://localhost:8000/api/v1/docs>. Test and check commands are in
+[CLAUDE.md](CLAUDE.md).
+
+## Find your way around
 
 | I want to know | Read |
 | --- | --- |
@@ -16,5 +31,5 @@ There is no application code yet; Phase 0 starts when the owner gives the go-ahe
 | Product and payment rules at a glance | [MEMORY.md](MEMORY.md) |
 | Current state and next steps | [scratchpad.md](scratchpad.md) |
 
-Code will go in `apps/api`, `apps/web`, `packages/api-contract` and `infra`, as set out in the
-[repository layout](docs/architecture.md#repository-layout).
+The API is in `apps/api` and the web app in `apps/web`. `packages/api-contract` and `infra` come
+later, as set out in the [repository layout](docs/architecture.md#repository-layout).
