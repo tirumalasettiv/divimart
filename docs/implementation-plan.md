@@ -39,7 +39,7 @@ Every decision below is final for build purposes; the open items have a placehol
 - [ ] **Domain.** Placeholder `divimart.in` (available, about Rs 700 to 900 a year). Needed by week 2 for DLT, Razorpay website verification and TLS certificates; recommend buying it now.
 - [ ] **Language (decided).** Decided by the owner: build and launch in English first, with an in-app switch between English and Telugu. Every UI string goes through `next-intl` keys from day one and products carry an optional `name_te`, so Telugu is a translation job, not a code change. The switch (header and first screen, choice saved to the profile and a cookie) is built in Phase 1 and turned on as soon as the Telugu translations from P3-I18N-01 are ready.
 - [ ] **Delivery fee (decided).** Decided by the owner: free delivery when the item subtotal is Rs 300 or more; below Rs 300 the fee is 10% of the item subtotal, computed in paise and rounded half up. Threshold and percentage are admin settings. Assumed: the fee is fixed at checkout and not recomputed when items are short or rejected.
-- [ ] **Nagayalanka pincode and served villages.** Placeholder pincodes 521121, 521126, 522265, 521120; the owner confirms the village list before the pilot.
+- [ ] **Pincodes and served villages.** Service area (decided by the owner): Avanigadda, Nizampatnam, Repalle, Nagayalanka; Nizampatnam replaces Challapalli. Placeholder pincodes 521121 (Avanigadda), 522314 (Nizampatnam, to confirm), 522265 (Repalle), 521120 (Nagayalanka, to confirm); the owner confirms the village list before the pilot.
 - [ ] **Pilot town.** Decided by the owner: Repalle (pincode 522265). Its served villages must be confirmed first (O7); Repalle is on the Bapatla side, so check whether a Sunday run suits it.
 
 ## Owner actions
@@ -92,7 +92,7 @@ Secrets live in one Secrets Manager entry per environment (`divimart/staging/app
 
 ## Repository and working conventions
 
-One private monorepo, `divimart`, laid out exactly as in the architecture doc's repository section: `apps/api` (FastAPI + worker, one image), `apps/web` (Next.js PWA with customer, admin and rider route groups), `packages/api-contract`, `infra/terraform`, `docs/`. The API owns the OpenAPI schema and the web client is generated from it, so CI fails if the two drift.
+One private monorepo, `divimart`, laid out exactly as in the architecture doc's repository section: `apps/api` (FastAPI + worker, one image), `apps/web` (Next.js PWA with customer, admin and rider route groups), `packages/api-contract`, `infra/terraform`, `docs/`. The API owns the OpenAPI schema and the web client is generated from it, so CI fails if the two drift. Runtimes are Python 3.13 (base image `python:3.13-slim`) and Node 24 LTS (`node:24-alpine`), decided by the owner; these replace the 3.12 and 22 named in the architecture doc.
 
 **`CLAUDE.md` must state these rules, so every Claude Code session follows them:**
 
@@ -145,7 +145,7 @@ Phase 0 ends when a new customer can sign up on `staging.divimart.in` with a rea
 
 | Id | Task | Depends on | Acceptance criteria |
 | --- | --- | --- | --- |
-| P0-DEV-01 | Monorepo scaffold: `apps/api` (uv, FastAPI app factory, `core/config` from env, structlog with redaction), `apps/web` (Next.js App Router, TypeScript strict, pnpm, `next-intl` with `en` strings and locale routing ready for `te`, Serwist PWA manifest), `CLAUDE.md`, `docs/adr/` | O6 | `uv run pytest` and `pnpm test` pass on an empty project; redaction unit test fails when a log call passes `mobile` unmasked |
+| P0-DEV-01 | Monorepo scaffold: `apps/api` (Python 3.13, uv, FastAPI app factory, `core/config` from env, structlog with redaction), `apps/web` (Node 24 LTS, Next.js App Router, TypeScript strict, pnpm, `next-intl` with `en` strings and locale routing ready for `te`, Serwist PWA manifest), `CLAUDE.md`, `docs/adr/` | O6 | `uv run pytest` and `pnpm test` pass on an empty project; redaction unit test fails when a log call passes `mobile` unmasked |
 | P0-DEV-02 | Docker Compose dev stack: Postgres 18, Valkey 8, MinIO, SMS log sink, `api`, `worker`, `web`; `make dev`, `make test`, seed script | DEV-01 | `make dev` brings the stack up from a clean clone in under 5 minutes; web at `localhost:3000` calls `/api/v1/healthz` |
 | P0-DEV-03 | Core platform: async SQLAlchemy session, Alembic with one head, UUID v7 keys, `created_at`/`updated_at` mixin, RFC 9457 error handler, `require_roles` dependency, `Idempotency-Key` middleware and table, `audit_log` (insert-only role), Procrastinate worker with a no-op periodic task | DEV-02 | Route-enumeration test fails on a route without roles; repeated idempotent POST returns the stored response; `audit_log` UPDATE is rejected by the DB role |
 | P0-DEV-04 | OpenAPI export and generated TS client (`openapi-typescript` + `openapi-fetch`) with a drift check | DEV-03 | Changing a schema without regenerating fails CI |
@@ -245,7 +245,7 @@ Phase 1 ends after one real week in the pilot town: customers order staples and 
 | Id | Task | Depends on | Acceptance criteria |
 | --- | --- | --- | --- |
 | P1-DEL-01 | Batches: one batch per route for the slot, stops ordered by village, rider assigned | ADM-04 | Every locked order is in exactly one batch |
-| P1-DEL-02 | Printable manifest per rider: address, recipient phone, lines, amount to collect in cash, "Prepaid" marker, a** COD defaulter marker where flagged, and a signature box per stop as a fallback** | DEL-01, CUS-02 | Manifest shows the defaulter marker; customer-facing pages never do |
+| P1-DEL-02 | Printable manifest per rider: address, recipient phone, lines, amount to collect in cash, "Prepaid" marker, a **COD defaulter marker where flagged, and a signature box per stop as a fallback** | DEL-01, CUS-02 | Manifest shows the defaulter marker; customer-facing pages never do |
 | P1-DEL-03 | Fallback when a rider's phone fails: admin records outcomes from the signed paper manifest and uploads its photo: delivered, failed with reason, COD collected amount; failed COD adds to the customer's failure count; a failed delivery refunds the whole prepaid amount, fee included, via P1-PAY-04 | DEL-02, PAY-05 | Slot report shows expected vs collected cash per rider |
 
 **Proof of delivery (decided by the owner).** Every delivered order needs the customer's (or named recipient's) signature, and the rider must photograph the delivery location so disputes can be backed up. Because this applies from the first pilot order, a minimal online-only proof-of-delivery page moves into Phase 1 (P1-DEL-04); Phase 2 adds offline support and per-line rejection. The signature and photo are required to mark a stop delivered or partly rejected; a failed stop needs the location photo and a reason but no signature. Both are personal data: stored in the private S3 bucket (encrypted, never public), linked to the stop with signer's name, rider, capture time and GPS from the phone's location service (EXIF stripped from the image), shown to admins only through 5-minute presigned links with every view audited, never shown to other customers, and deleted after a retention period (placeholder 12 months, an admin setting; open disputes keep them longer).
@@ -267,7 +267,7 @@ Phase 1 ends after one real week in the pilot town: customers order staples and 
 
 ## Phase 2: Delivery operations and four-town rollout (weeks 11 to 15)
 
-Phase 2 replaces the printed manifest with a rider PWA that works offline, adds doorstep partial acceptance and per-rider COD reconciliation, and opens all four towns. Its gate is one full week across Avanigadda, Challapalli, Repalle and Nagayalanka with no unreconciled cash and no unprocessed webhook older than 5 minutes.
+Phase 2 replaces the printed manifest with a rider PWA that works offline, adds doorstep partial acceptance and per-rider COD reconciliation, and opens all four towns. Its gate is one full week across Avanigadda, Nizampatnam, Repalle and Nagayalanka with no unreconciled cash and no unprocessed webhook older than 5 minutes.
 
 | Id | Task | Depends on | Acceptance criteria |
 | --- | --- | --- | --- |

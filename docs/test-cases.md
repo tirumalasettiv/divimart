@@ -20,8 +20,8 @@ These 206 written test cases cover every DiviMart module against the decisions i
 
 | Item | Value |
 | --- | --- |
-| Served pincodes | 521121 Avanigadda, 521126 Challapalli, 522265 Repalle, 521120 Nagayalanka (confirm before go-live) |
-| Unserved pincode | 520001 Vijayawada |
+| Served pincodes | 521121 Avanigadda, 522314 Nizampatnam, 522265 Repalle, 521120 Nagayalanka (confirm before go-live) |
+| Unserved pincode | 520001 Vijayawada; 521126 Challapalli (dropped from the service area on 19 Dec 2026) |
 | Customer A | +91 98480 00001, normal, no flag |
 | Customer B | +91 98480 00002, flagged COD defaulter, reason "2 refused deliveries" |
 | Rice 25 kg | Rs 1,450.00 = 145000 paise, category Rice, `cod_eligible` true |
@@ -71,8 +71,8 @@ The catalog cases centre on the `cod_eligible` flag: it lives on the category wi
 
 | ID | Type | Case | Preconditions | Steps | Expected | Priority | Phase |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TC-CAT-01 | F | Zone check for each served town | Four towns seeded | Check 521121, 521126, 522265, 521120 with a village | Each returns served, town, route code and delivery window | Critical | Ph0 |
-| TC-CAT-02 | N | Unserved pincode | None | Check 520001; submit the waitlist form | "Not yet delivering here"; waitlist row stored with mobile masked in logs | High | Ph0 |
+| TC-CAT-01 | F | Zone check for each served town | Four towns seeded | Check 521121, 522314, 522265, 521120 with a village | Each returns served, town, route code and delivery window | Critical | Ph0 |
+| TC-CAT-02 | N | Unserved pincode | None | Check 520001 and 521126 (Challapalli, no longer served); submit the waitlist form | "Not yet delivering here"; waitlist row stored with mobile masked in logs | High | Ph0 |
 | TC-CAT-03 | N | Malformed pincode | None | Check "52112", "5211211", "ABCDEF", empty | 422 validation error; no lookup crash | Medium | Ph0 |
 | TC-CAT-04 | E | Served pincode, unlisted village | Pincode 521121 covers villages V1 and V2 only | Check 521121 with village V9 | Not served (or routed to manual review as configured); never silently accepted | High | Ph1 |
 | TC-CAT-05 | F | Browse categories and products | Catalog seeded | Open home, a category, a product | Tiles load; product shows variants, unit, price, MRP, price per kg, Telugu and English names | High | Ph1 |

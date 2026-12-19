@@ -13,8 +13,7 @@ Working notes, in-progress state and next steps. Durable decisions go in `MEMORY
 
 ## Known gaps
 
-- `docs/implementation-plan.md` (Phase 2 gate) and `docs/test-cases.md` (served pincodes) still name Challapalli; the owner replaced it with Nizampatnam on 2026-12-19. Fix in the Claude Docs, then re-export. Nizampatnam's pincode needs confirming.
-- Python 3.13 / Node 24 decision is reflected in `docs/architecture.md`; check the plan and test cases when re-exporting.
+- Nizampatnam's pincode (522314) and Nagayalanka's (521120) are placeholders to confirm before the pilot.
 - Actor FK naming (`collected_by` vs `collected_by_id`) still open in the standards.
 
 ## Next steps
