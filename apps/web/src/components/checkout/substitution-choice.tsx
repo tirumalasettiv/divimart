@@ -30,8 +30,8 @@ export function SubstitutionChoice({
   const [first] = lines;
 
   return (
-    <fieldset className="pt-5">
-      <legend className="pb-1 text-xs font-semibold tracking-[0.1em] text-muted">
+    <fieldset>
+      <legend className="pt-5 pb-2.5 text-xs font-semibold tracking-[0.1em] text-muted">
         {t("title")}
       </legend>
       <div className="flex flex-col gap-3">
