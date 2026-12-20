@@ -6,7 +6,7 @@ The canvas is the editable source; re-export here after changes.
 
 | File | Direction |
 | --- | --- |
-| `D-Mix.dc.html` | **D · Mix** (latest, owner's working direction): Quiet Premium list layout, Bold Local red/mango colours, Telugu-first names, larger buttons, EN/తె switch |
+| `D-Mix.dc.html` | **D · Mix** (built in `apps/web`): Quiet Premium list layout, Bold Local red/mango colours, Telugu-first names, larger buttons, EN/తె switch |
 | `A-FreshMarket.dc.html` | A · Fresh Market: green and turmeric, two-column grid |
 | `B-Quiet.dc.html` | B · Quiet Premium: ink and indigo, list rows |
 | `C-Bazaar.dc.html` | C · Bold Local: Telugu names first, big type and buttons |

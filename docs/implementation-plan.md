@@ -2,6 +2,82 @@
 
 Dec 13, 2026 · Exported from the Claude Doc https://claude.ai/artifact/BFXVjBLdiLxfDzkRigfitD (the doc is the editable source; re-export after changes).
 
+## Task status (2026-12-20)
+
+"Staging" criteria wait until the proof of concept is proven on a laptop.
+
+| Task # | Description | Status | Notes |
+| --- | --- | --- | --- |
+| P0-DEV-01 | Monorepo scaffold: API, web app, project docs | Complete | |
+| P0-DEV-02 | Docker Compose dev stack and seed script | Complete | |
+| P0-DEV-03 | Core platform: database session, migrations, errors, roles, idempotency, audit log, worker | Complete | |
+| P0-DEV-04 | OpenAPI export and generated TypeScript client with drift check | Complete | |
+| P0-CI-01 | CI checks (`ci.yml`) | Partially complete | Written but not run yet: it starts with the first push. Includes a Trivy scan of the API image. Still to do: making the jobs required on `main` |
+| P0-CI-02 | Deploy pipeline to staging (`deploy.yml`) | Open | Postponed until the proof of concept is proven on a laptop |
+| P0-INF-01 | Terraform bootstrap, remote state, OIDC roles, ECR | Open | Postponed until the proof of concept is proven on a laptop |
+| P0-INF-02 | Staging network, DNS and TLS | Open | Postponed until the proof of concept is proven on a laptop |
+| P0-INF-03 | Staging database and cache | Open | Postponed until the proof of concept is proven on a laptop |
+| P0-INF-04 | Staging storage, CDN and WAF | Open | Postponed until the proof of concept is proven on a laptop |
+| P0-INF-05 | Staging compute and observability | Open | Postponed until the proof of concept is proven on a laptop |
+| P0-AUTH-01 | Service areas, pincode check and waitlist | Complete | Still needed: the owner's village list (O7) |
+| P0-AUTH-02 | Notifications module and MSG91 client | Partially complete | Still to do, with the real MSG91 account: MSG91 client, `sms_template` table, staging allow-list, delivery reports |
+| P0-AUTH-03 | OTP send and verify with limits | Complete | Limits are counted in Postgres, not Valkey. The SMS alarm counts codes only and is a log line |
+| P0-AUTH-04 | Signup, login, refresh, logout, password reset | Complete | |
+| P0-AUTH-05 | Web screens for signup, login, reset and account menu | Complete | The pincode is asked at checkout, not at signup |
+| P0-AUTH-06 | Real MSG91 OTP on staging (Phase 0 gate) | Open | Postponed until the proof of concept is proven on a laptop |
+| P1-CAT-01 | Catalog and stock tables | Complete | |
+| P1-CAT-02 | Public catalog API and search | Complete | Search on 2,000 products: p95 20 ms, or 84 ms with ten at once (laptop). Results are ordered by shelf, not by how well they match |
+| P1-CAT-03 | Product photo upload and resizing | Complete | |
+| P1-CAT-04 | Admin catalog, CSV import and COD flag | Complete | |
+| P1-CAT-05 | Customer catalog screens and language switch | Complete | Lighthouse mobile performance of the shop page: 100, on a laptop without real network delay. Measure again on staging |
+| P1-CUS-01 | Profile and address book | Complete | |
+| P1-CUS-02 | COD defaulter flag and history | Complete | |
+| P1-CUS-03 | COD failure tracking per customer | Complete | |
+| P1-ORD-01 | Delivery slots and weekly schedule | Complete | |
+| P1-ORD-02 | Friday cutoff job | Complete | |
+| P1-ORD-03 | Server cart with repricing and fee preview | Complete | |
+| P1-ORD-04 | Checkout quote with split payment | Complete | |
+| P1-ORD-05 | Place order with stock reservation | Complete | |
+| P1-ORD-06 | Order history, detail and cancel | Complete | |
+| P1-ORD-07 | Customer cart and checkout screens | Partially complete | Still to do: real Razorpay Checkout (payments are simulated) |
+| P1-PAY-01 | Payment tables and Razorpay client interface | Partially complete | Still to do: real Razorpay client |
+| P1-PAY-02 | Create Razorpay order and verify checkout signature | Partially complete | Still to do: real Razorpay client |
+| P1-PAY-03 | Payment webhook, order confirmation and expiry | Partially complete | Still to do: real Razorpay client, metrics |
+| P1-PAY-04 | Refunds | Complete | Alerts are a log line and a dashboard notice, not an email |
+| P1-PAY-05 | COD payment records | Complete | |
+| P1-PAY-06 | Razorpay outage switch | Complete | |
+| P1-ADM-01 | Admin shell and slot dashboard | Complete | |
+| P1-ADM-02 | Orders book and order detail | Complete | |
+| P1-ADM-03 | Customers page with COD defaulter flag | Complete | |
+| P1-ADM-04 | Pick list and packing slips | Partially complete | Lists are printed, or saved as PDF, from the browser; no PDF is kept in storage |
+| P1-ADM-05 | Short items during packing | Complete | Includes replacing a short item with a similar one (TC-ADM-07), chosen by the admin |
+| P1-ADM-06 | Assisted order for phone-in customers | Complete | For customers who have an account and an address |
+| P1-DEL-01 | Delivery batches and routes | Complete | |
+| P1-DEL-02 | Printable rider manifest | Complete | |
+| P1-DEL-03 | Record outcomes from the paper manifest | Complete | |
+| P1-DEL-04 | Proof of delivery: signature and location photo | Complete | |
+| P1-OPS-01 | Production Terraform and backups | Open | Postponed until the proof of concept is proven on a laptop |
+| P1-OPS-02 | Runbooks and alarm drills | Open | Depends on P1-OPS-01 |
+| P1-OPS-03 | Security review before go-live | Open | Depends on P1-OPS-01 |
+| P1-OPS-04 | Pilot week in Repalle (Phase 1 gate) | Open | Depends on all Phase 1 tasks, O5, O7 and O8 |
+| P1-SMS-01 | Order, payment, refund and cutoff SMS | Partially complete | Every text is written and queued once per event, to the local log only. Still to do: DLT approval |
+| P1-LEG-01 | Policy pages | Partially complete | Draft texts; the owner must check them and fill in the business details |
+| P2-RID-01 | Rider view with stop list | Complete | |
+| P2-RID-02 | Stop outcomes with offline queue | Complete | |
+| P2-RID-03 | Partial acceptance at the door | Complete | |
+| P2-REC-01 | COD reconciliation per rider | Partially complete | A variance is logged and shown, not emailed |
+| P2-REC-02 | COD failure feed for the admin | Complete | |
+| P2-CMP-01 | Complaints with refund or replacement | Complete | |
+| P2-SMS-01 | Delivery, refund and complaint SMS | Partially complete | Every text is written and queued once per event, to the local log only. Still to do: DLT approval |
+| P2-OPS-01 | Four-town rollout setup and load test | Open | Depends on P1-OPS-04 |
+| P2-OPS-02 | Four-town week (Phase 2 gate) | Open | Depends on all Phase 2 tasks |
+| P3-REP-01 | Weekly report | Complete | |
+| P3-SEC-01 | Second security review and secret rotation drill | Open | Depends on P2-OPS-02 |
+| P3-I18N-01 | Telugu translation and language switch on | Open | Needs the owner's decision and a native-speaker review |
+| P3-GRO-01 | Reorder, standing weekly orders, order for family | Complete | An online part of a weekly order is paid through a link in a text (ADR 0007) |
+| P3-GRO-02 | Route optimisation within a town | Open | Needs the owner's decision |
+| P3-GRO-03 | Native wrapper decision | Open | Needs the owner's decision |
+
 ## Summary
 
 DiviMart can be built in four phases over roughly 14 to 18 weeks of focused work, with the first paying customers in one town at the end of Phase 1 (about week 10). The biggest change from the earlier roadmap is that Razorpay, webhooks and refunds move into Phase 1, because vegetables and every non-staple item must be prepaid online from the first order. The critical path is not code: it is the owner's DLT registration with MSG91 and Razorpay KYC, which both need a registered domain and a live website with policy pages.

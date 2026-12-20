@@ -12,6 +12,7 @@ CLAUDE.local.md
 .env
 .env.*
 !.env.example
+/users.md
 *.pem
 *.key
 

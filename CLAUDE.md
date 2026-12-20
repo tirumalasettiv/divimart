@@ -22,8 +22,10 @@ Coding standards are in `docs/standards/` and load automatically when you open o
 file. Before creating the first file in an area, read the matching standard and
 `docs/standards/naming.md` yourself.
 
-Only the scaffold exists so far. These files describe the target in `docs/architecture.md`, so check
-the code before assuming a part is built.
+The customer, admin and rider apps work end to end on a laptop, with simulated payments and text
+messages written to a file.
+These files describe the target in `docs/architecture.md`, so check the code before assuming a part is
+built. Task status is at the top of `docs/implementation-plan.md`.
 
 ## Rules for every change
 
