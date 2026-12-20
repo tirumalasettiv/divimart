@@ -252,10 +252,11 @@ The API is a versioned REST surface under `/api/v1`, split into fourteen modules
 | cart | `cart`, `cart_item` | Persistent cart, reprice on read, "order my usual" rebuild | catalog, slots |
 | slots | `delivery_slot`, `schedule_setting` | Weekly calendar, open/close slot, cutoff job | orders, notifications |
 | orders | `customer_order`, `order_item`, `order_event` | Checkout with split payment (online part and cash part), state machine, edit/cancel until cutoff, substitutions, assisted orders | catalog, payments, slots, customers |
+| standing\_orders | `standing_order`, `standing_order_item` | The basket a customer wants every week: reminder, skip, and placing it a day before the cutoff (ADR 0007) | orders, cart, catalog, customers, slots, notifications |
 | payments | `payment`, `refund`, `webhook_event`, `payment_link` | Razorpay order, signature verify, webhook processing, refunds, COD records | orders, notifications |
-| delivery | `delivery_batch`, `delivery_stop`, `stop_line_outcome`, proof\_of\_delivery, `cod_handover` | Batches per route, manifests, rider actions, proof of delivery (signature, location photo, GPS), partial acceptance, COD reconciliation, COD failure counts (information for the admin only) | orders, payments, customers |
+| delivery | `delivery_batch`, `delivery_stop`, `stop_line_outcome`, proof\_of\_delivery, `manifest_photo`, `cod_handover` | Batches per route, manifests, rider actions, proof of delivery (signature, location photo, GPS), partial acceptance, COD reconciliation, COD failure counts (information for the admin only) | orders, payments, customers |
 | complaints | `complaint`, `complaint_photo` | Photo complaints within 24 h, approval, refund or replacement | payments, media |
-| notifications | `notification`, `sms_template` | Template rendering per language, MSG91 sends, delivery reports | integrations.msg91 |
+| notifications | `notification`, `otp_hour`, `sms_template` | Template rendering per language, MSG91 sends, delivery reports | integrations.msg91 |
 | media | `media_asset` | Presigned uploads, image resizing to WebP/AVIF at 3 widths | integrations.s3 |
 | admin | `audit_log`, `app_setting` | Reports, settings (delivery fee threshold and percent, proof retention, Telugu switch, online checkout switch), audit queries, user/role management | all (read) |
 | platform | `procrastinate_*`, `idempotency_key` | Job queue, idempotency store, health checks | none |

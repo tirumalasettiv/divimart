@@ -1,8 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
-// Telugu ("te") joins this list when its translations ship (P3-I18N-01).
 export const routing = defineRouting({
-  locales: ["en"],
+  locales: ["en", "te"],
   defaultLocale: "en",
   localePrefix: "as-needed",
 });

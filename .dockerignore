@@ -1,0 +1,13 @@
+# The images need only the two apps and the pnpm workspace files.
+*
+!apps
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+**/.env*
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.*_cache
+**/*.tsbuildinfo

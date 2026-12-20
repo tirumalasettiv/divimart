@@ -152,7 +152,13 @@ def test_ids_and_amounts_are_left_alone(output: StringIO) -> None:
         "Authorization: Bearer s3cr3t",
         'body {"password": "s3cr3t"}',
         "body {'razorpay_signature': 's3cr3t'}",
-        "postgresql+asyncpg://divimart_app:s3cr3t@db:5432/divimart",
+        "postgresql+psycopg://divimart_app:s3cr3t@db:5432/divimart",
+        "postgresql+psycopg://divimart_app:p@s3cr3t@db:5432/divimart",
+        "password=['s3cr3t', 'other']",
+        'tokens: {"a": "s3cr3t"}',
+        "Key (otp)=(s3cr3t) already exists.",
+        "Key (user_id, token_hash)=(1, s3cr3t) already exists.",
+        "Key (address_line1, id)=(s3cr3t, 1) already exists.",
     ],
 )
 def test_secrets_inside_free_text_are_removed(text: str, output: StringIO) -> None:

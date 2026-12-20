@@ -1,0 +1,134 @@
+# The local stack, started with `make dev`. Ports are open to this machine only, so the services need
+# no real passwords: Postgres trusts every connection and MinIO uses its built-in minioadmin login.
+name: divimart
+
+x-api: &api
+  image: divimart-api
+  environment:
+    APP_ENV: dev
+    SMS_SINK: log
+    PAYMENT_PROVIDER: simulated
+    # On a laptop every phone and browser test comes from the same address.
+    OTP_MAX_PER_HOUR_PER_IP: 1000
+    S3_ENDPOINT_URL: http://minio:9000
+    S3_BROWSER_ENDPOINT_URL: http://localhost:9000
+    DATABASE_URL: postgresql+psycopg://divimart_app@postgres:5432/divimart
+    DATABASE_MIGRATION_URL: postgresql+psycopg://divimart_owner@postgres:5432/divimart
+  volumes:
+    - ../../temp:/app/temp
+
+# Checks often while starting, then rarely, so the API log stays readable.
+x-probe: &probe
+  start_period: 60s
+  start_interval: 2s
+  interval: 60s
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: divimart
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # Over TCP, because the first start runs the init script on a socket-only server.
+      test: pg_isready --host 127.0.0.1 --username postgres
+      <<: *probe
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    healthcheck:
+      test: valkey-cli ping
+      <<: *probe
+
+  # MinIO stopped publishing images; Silo is its maintained, compatible fork.
+  minio:
+    image: &minio pgsty/silo:RELEASE.2026-12-16T00-00-00Z
+    command: server /data --console-address :9001
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes:
+      - minio:/data
+    healthcheck:
+      test: mcli ready local
+      <<: *probe
+
+  seed:
+    image: *minio
+    entrypoint: ["sh", "/seed.sh"]
+    volumes:
+      - ./seed.sh:/seed.sh:ro
+    depends_on:
+      minio: { condition: service_healthy }
+
+  # Brings the tables up to date and adds sample products, then exits.
+  migrate:
+    <<: *api
+    command: sh -c "alembic upgrade head && python -m divimart.seed"
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *api
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    command: uvicorn divimart.main:create_app --factory --host 0.0.0.0 --reload --reload-dir src
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      valkey: { condition: service_healthy }
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://localhost:8000/api/v1/healthz")
+      <<: *probe
+    develop:
+      watch:
+        - { action: sync, path: ../../apps/api/src, target: /app/apps/api/src }
+        - { action: rebuild, path: ../../apps/api/uv.lock }
+
+  worker:
+    <<: *api
+    command: python -m divimart.worker
+    depends_on:
+      api: { condition: service_healthy }
+    develop:
+      watch:
+        - { action: sync+restart, path: ../../apps/api/src, target: /app/apps/api/src }
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:8000
+      MEDIA_ORIGIN_URL: http://minio:9000/divimart-dev-media-public
+      # The "Call DiviMart support" button shows only when this is set.
+      NEXT_PUBLIC_SUPPORT_PHONE: ${NEXT_PUBLIC_SUPPORT_PHONE:-}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      # Through the web app's own address, so healthy means the browser can reach the API too.
+      test:
+        - CMD
+        - node
+        - -e
+        - 'fetch("http://localhost:3000/api/v1/healthz").then((r) => process.exit(r.ok ? 0 : 1))'
+      <<: *probe
+    develop:
+      watch:
+        - action: sync
+          path: ../../apps/web
+          target: /app/apps/web
+        - { action: rebuild, path: ../../pnpm-lock.yaml }
+
+volumes:
+  postgres:
+  minio:

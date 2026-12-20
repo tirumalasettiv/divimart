@@ -36,11 +36,12 @@ _SECRET_KEY_WORDS = frozenset(
 _KEY_WORD = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+")
 
 _AUTH_SCHEME = re.compile(r"\b(Bearer|Basic)\s+[^\s\"',]+", re.IGNORECASE)
-_URL_PASSWORD = re.compile(r"(://[^\s/:@]*:)[^\s/@]+@")
+_URL_PASSWORD = re.compile(r"(://[^\s/:@]*:)[^\s/]+@")
+# Also reads lists, dicts, and Postgres errors such as "Key (otp, user_id)=(123456, 1) exists".
 _SECRET_ASSIGNMENT = re.compile(
     rf"([\w-]{{0,40}}(?:{'|'.join(sorted(_SECRET_KEY_WORDS))})[\w-]{{0,40}}"
-    r"\\?[\"']?\s*(?:=|:|%3D)\s*)"
-    r"(?:\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|\\?[\"']?[^\s&\"',;}\\]+)",
+    r"\\?[\"']?(?:,[\w\s,-]{0,80})?\)?\s*(?:=|:|%3D)\s*)"
+    r"(?:\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|\\?[\"']?[^\s&\"',;}\\]+)",
     re.IGNORECASE,
 )
 # No letter or digit on either side, so digits inside UUIDs and longer ids are left alone. Logged
@@ -58,7 +59,7 @@ def _key_words(key: str) -> set[str]:
     return words | {word.removesuffix(end) for word in words for end in ("s", "es")}
 
 
-def _mask_mobile(value: object) -> str:
+def mask_mobile(value: object) -> str:
     digits = re.sub(r"\D", "", str(value))
     return f"******{digits[-4:]}" if len(digits) > 4 else _REDACTED
 
@@ -85,14 +86,18 @@ def _redact_value(key: str, value: object) -> object:
     if isinstance(value, list | tuple | set | frozenset):
         return [_redact_value(key, item) for item in value]
     if words & _MOBILE_KEY_WORDS:
-        return _mask_mobile(value)
+        return mask_mobile(value)
     if isinstance(value, bool | int | float):
         return value
     return _scrub_text(str(value))
 
 
+def redact_fields(fields_by_name: Mapping[str, object]) -> dict[str, object]:
+    return {key: _redact_value(key, value) for key, value in fields_by_name.items()}
+
+
 def redact(_logger: WrappedLogger, _method: str, event_dict: EventDict) -> EventDict:
-    return {key: _redact_value(key, value) for key, value in event_dict.items()}
+    return redact_fields(event_dict)
 
 
 def configure_logging(level: str) -> None:

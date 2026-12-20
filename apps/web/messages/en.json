@@ -3,16 +3,891 @@
     "name": "DiviMart",
     "description": "Rice, pulses and vegetables delivered to your door every Sunday"
   },
-  "home": {
-    "welcome": {
-      "tagline": "Rice, pulses and vegetables for your home",
-      "schedule": "Order by Friday 5 PM, delivered on Sunday"
+  "common": {
+    "action": {
+      "back": "Back",
+      "close": "Close",
+      "retry": "Try again",
+      "backToShop": "Back to shop",
+      "logOut": "Log out"
+    },
+    "error": {
+      "network": "We couldn't reach DiviMart. Check your connection and try again.",
+      "load": "This didn't load."
+    },
+    "language": {
+      "label": "Language",
+      "english": "English",
+      "telugu": "Telugu"
+    },
+    "count": {
+      "items": "{count, plural, one {# item} other {# items}}"
+    },
+    "money": {
+      "free": "FREE"
+    }
+  },
+  "header": {
+    "slot": {
+      "daysLeft": "{days}d {hours}h left",
+      "hoursLeft": "{hours}h {minutes}m left",
+      "closed": "Orders closed",
+      "label": "Delivery {day}. Orders close {cutoff}."
+    }
+  },
+  "nav": {
+    "main": {
+      "label": "Main",
+      "shop": "Shop",
+      "cart": "Cart",
+      "orders": "Orders",
+      "account": "Account"
+    }
+  },
+  "login": {
+    "mobile": {
+      "eyebrow": "WEEKLY GROCERIES · SUNDAY DELIVERY",
+      "title": "Your week's rice, dal and vegetables. One order.",
+      "field": "Mobile number",
+      "submit": "Continue with OTP",
+      "usePassword": "Log in with password instead",
+      "towns": "Delivering in Avanigadda, Nizampatnam, Repalle and Nagayalanka.",
+      "invalid": "Enter a 10-digit mobile number."
+    },
+    "code": {
+      "title": "Verify your number",
+      "sentTo": "Enter the 6-digit code sent to {mobile}.",
+      "field": "6-digit code",
+      "expiresIn": "Expires in {time}",
+      "expired": "Code expired",
+      "resendIn": "Resend code in {time}",
+      "resend": "Resend code",
+      "newPassword": "Create a password",
+      "passwordHint": "At least 8 characters. You'll use it with your mobile number.",
+      "submit": "Verify and continue",
+      "consent": "By continuing you agree that DiviMart keeps your number, address and orders so it can deliver to you.",
+      "haveAccount": "No code? If you already have an account,",
+      "logIn": "log in with your password"
+    },
+    "password": {
+      "title": "Welcome back",
+      "hint": "Log in with your mobile number and password.",
+      "field": "Password",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "newHere": "New here? Sign up with OTP",
+      "resetDone": "Password changed. Please log in."
+    },
+    "reset": {
+      "title": "Reset your password",
+      "hint": "We'll send a code to your mobile number.",
+      "submit": "Send code",
+      "newPassword": "New password"
+    }
+  },
+  "shop": {
+    "list": {
+      "title": "This week's list",
+      "all": "All",
+      "add": "ADD",
+      "addLabel": "Add {name}",
+      "soldOut": "Sold out",
+      "cashOk": "Cash OK",
+      "cashNote": "Cash OK: pay cash on delivery.",
+      "categories": "Categories",
+      "search": "Search rice, dal, vegetables",
+      "noMatch": "Nothing matches \"{q}\""
+    },
+    "stepper": {
+      "add": "Add one {name}",
+      "remove": "Remove one {name}"
+    },
+    "bar": {
+      "review": "Review"
+    },
+    "product": {
+      "perKg": "{price} per kg",
+      "perL": "{price} per litre",
+      "perPiece": "{price} each",
+      "cod": "Cash on delivery available",
+      "online": "Paid online at checkout",
+      "packs": "Packs"
+    }
+  },
+  "cart": {
+    "review": {
+      "title": "Your cart",
+      "delivery": "{items} · delivery {day}",
+      "toFree": "{amount} away from free delivery",
+      "toFreeShort": "{amount} to free delivery",
+      "free": "Free delivery on this order",
+      "freeShort": "Free delivery unlocked",
+      "empty": "Nothing here yet",
+      "browse": "Browse this week's list",
+      "codTitle": "Rice and pulses",
+      "codHint": "Pay now or on delivery",
+      "codBadge": "CASH OK",
+      "onlineTitle": "Vegetables",
+      "onlineHint": "Paid online at checkout",
+      "onlineBadge": "ONLINE",
+      "items": "Items",
+      "fee": "Delivery",
+      "feeRule": "(free from {from}, else {percent}%)",
+      "total": "Total",
+      "totalWithFee": "Total incl. delivery ({fee})",
+      "checkout": "Checkout",
+      "priceChanged": "Price changed from {was}",
+      "fewLeft": "{count, plural, =0 {Sold out. Please remove it.} other {Only # left}}",
+      "again": "Order the same as last time",
+      "weekly": "Get this every week"
+    }
+  },
+  "checkout": {
+    "page": {
+      "title": "Checkout",
+      "subtitle": "Address and payment",
+      "deliverTo": "DELIVER TO",
+      "addAddress": "Add your delivery address",
+      "delivery": "DELIVERY",
+      "weeklyRun": "{day} · weekly run",
+      "payment": "PAYMENT",
+      "payAll": "Pay all online",
+      "payAllHint": "UPI, card or netbanking. Nothing due at the door.",
+      "paySplit": "Pay rice and pulses on delivery",
+      "paySplitHint": "Vegetables and delivery are paid online now.",
+      "payCod": "Pay in cash on delivery",
+      "payCodHint": "Nothing to pay now.",
+      "onlineNow": "Online now",
+      "onDelivery": "On delivery, cash or UPI",
+      "codOnly": "Pay on delivery applies to rice and pulses only.",
+      "dueSunday": "{amount} due on {weekday}",
+      "pay": "Pay {amount}",
+      "place": "Place order",
+      "secure": "Secure checkout · UPI, cards, netbanking",
+      "payOnDelivery": "Pay on delivery on {weekday}",
+      "onlineOff": "Online payment is off right now. Rice and pulses can still be ordered with cash on delivery.",
+      "change": "Change"
+    },
+    "address": {
+      "title": "Delivery address",
+      "subtitle": "Where should we bring it?",
+      "pincode": "Pincode",
+      "village": "Village or town",
+      "name": "Who will receive it?",
+      "mobile": "Their mobile number",
+      "line1": "House number and street",
+      "landmark": "Landmark (optional)",
+      "save": "Save address",
+      "joinWaitlist": "Tell me when you deliver here",
+      "joined": "Thank you. We'll text you when we deliver there.",
+      "choose": "Where should we deliver?",
+      "add": "Add another address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deliverHere": "Deliver here",
+      "current": "Delivering here"
+    },
+    "testPayment": {
+      "title": "Test payment",
+      "hint": "This is a practice payment. No money moves.",
+      "pay": "Pay {amount} (test)",
+      "fail": "Make it fail"
+    },
+    "substitutes": {
+      "title": "IF AN ITEM RUNS OUT",
+      "all": "For every item",
+      "each": "Choose for each item",
+      "replace_similar": "Send something similar",
+      "refund": "Give me a refund",
+      "hint": "Something similar never costs you more."
+    }
+  },
+  "orders": {
+    "done": {
+      "title": "Thank you. Your order is in.",
+      "sms": "{number} · confirmation sent by SMS",
+      "ordersClose": "ORDERS CLOSE",
+      "delivery": "DELIVERY",
+      "paidOnline": "Paid online",
+      "dueOnDelivery": "Due on delivery",
+      "joins": "Anything you order before the cutoff joins this delivery.",
+      "track": "Track order",
+      "confirming": "Confirming your payment",
+      "confirmingHint": "This usually takes a few seconds. Please keep this page open.",
+      "slow": "This is taking longer than usual. Your order page will show when it is confirmed."
+    },
+    "track": {
+      "title": "Track order",
+      "arriving": "ARRIVING",
+      "orderMore": "Order more until {cutoff}",
+      "placed": "Order placed",
+      "closes": "Orders close",
+      "packed": "Packed at store",
+      "out": "Out for delivery",
+      "delivered": "Delivered",
+      "call": "Call DiviMart support",
+      "waiting": "Waiting for payment",
+      "waitingHint": "Pay before {time} to keep this order.",
+      "payNow": "Pay {amount}",
+      "expired": "Not paid in time",
+      "expiredHint": "This order was not placed and nothing is due. Please order again.",
+      "cancel": "Cancel order",
+      "cancelTitle": "Cancel this order?",
+      "cancelHint": "Anything you paid online goes back to the account you paid from.",
+      "cancelYes": "Yes, cancel it",
+      "cancelNo": "Keep my order",
+      "refund": "Refund",
+      "cancelledHint": "This order was cancelled and will not be delivered.",
+      "short": "{name}: {final} of {ordered}",
+      "shortTitle": "Not everything came",
+      "sentInstead": "Sent instead: {qty} × {name}"
+    },
+    "list": {
+      "title": "Your orders",
+      "empty": "No orders yet",
+      "more": "Show older orders"
+    },
+    "status": {
+      "pending_payment": "Waiting for payment",
+      "confirmed": "Confirmed",
+      "payment_expired": "Not paid in time",
+      "cancelled": "Cancelled",
+      "locked": "Being packed",
+      "packed": "Packed",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "partially_delivered": "Partly delivered",
+      "failed": "Not delivered"
+    },
+    "problem": {
+      "title": "Something wrong with this order?",
+      "hint": "Tell us within 24 hours of the delivery.",
+      "item": "Which item?",
+      "chooseItem": "Choose an item",
+      "reason": "What is wrong?",
+      "reasons": {
+        "damaged": "Damaged",
+        "spoiled": "Spoiled",
+        "wrong_item": "Wrong item",
+        "missing": "Missing",
+        "other": "Something else"
+      },
+      "note": "Tell us more (optional)",
+      "photo": "Take a photo of it",
+      "photoDone": "Photo added",
+      "send": "Send",
+      "status": {
+        "open": "We are looking into it",
+        "refunded": "Refunded {amount}",
+        "cash_refunded": "{amount} paid back in cash",
+        "replaced": "A new one comes on {day}",
+        "rejected": "Answered"
+      }
+    },
+    "weekly": {
+      "title": "Weekly order",
+      "intro": "Choose a basket once and it is ordered for you every week. We text you the day before, so you can change or skip it.",
+      "fillCart": "Fill your cart first",
+      "addAddress": "Add your delivery address",
+      "useCart": "Use what is in my cart",
+      "delivery": "Delivery on {day}",
+      "week": {
+        "planned": "Will be ordered on {when}",
+        "placed": "This week's order has been made. Check your orders for anything still to pay.",
+        "skipped": "Not this week. It starts again with the next delivery.",
+        "failed": "This week's order could not be placed. Please order in the shop."
+      },
+      "skip": "Skip this week",
+      "unskip": "Order this week after all",
+      "seeOrder": "See your orders",
+      "qty": "Quantity",
+      "qtyOf": "{name}: quantity",
+      "remove": "Remove",
+      "about": "About",
+      "priceHint": "You pay the price on the day it is ordered. What is sold out is left out.",
+      "address": "Deliver to",
+      "chooseAddress": "Choose an address",
+      "payHint": "Each week we text you a link for the online part. Pay it before orders close.",
+      "stop": "Stop the weekly order",
+      "offSale": "not on sale right now",
+      "removeItem": "Remove {name}"
+    }
+  },
+  "admin": {
+    "header": {
+      "title": "Admin"
+    },
+    "dashboard": {
+      "title": "Delivery {day}",
+      "orders": "Orders",
+      "close": "Orders close",
+      "paidOnline": "Paid online",
+      "codDue": "Cash due",
+      "failedRefunds": "{count, plural, one {# refund failed. Please check it.} other {# refunds failed. Please check them.}}",
+      "openOrder": "Open the order",
+      "closeNow": "Close orders now",
+      "closeHint": "This ends ordering for this delivery now. It can't be opened again.",
+      "closeReason": "Reason for closing early"
+    },
+    "nav": {
+      "label": "Admin pages",
+      "dashboard": "Dashboard",
+      "orders": "Orders",
+      "customers": "Customers",
+      "settings": "Settings",
+      "delivery": "Delivery",
+      "catalog": "Catalog",
+      "complaints": "Complaints",
+      "reports": "Reports"
+    },
+    "orders": {
+      "title": "Orders",
+      "delivery": "Delivery",
+      "allDeliveries": "All deliveries",
+      "village": "Village",
+      "allVillages": "All villages",
+      "payment": "Payment",
+      "allPayments": "All payments",
+      "lastDigits": "Last 4 digits of the mobile number",
+      "empty": "No orders match",
+      "more": "Show older orders",
+      "cash": "{amount} in cash",
+      "state": {
+        "unpaid": "Not paid",
+        "cod_due": "Cash due",
+        "paid": "Paid",
+        "nothing_due": "Nothing due"
+      }
+    },
+    "order": {
+      "back": "All orders",
+      "placed": "Placed {when}",
+      "customer": "Customer",
+      "account": "Account",
+      "recipient": "Recipient",
+      "reveal": "Show full numbers",
+      "revealHint": "Showing them is recorded.",
+      "items": "Items",
+      "each": "{price} each",
+      "fee": "Delivery",
+      "total": "Total",
+      "payments": "Payments",
+      "history": "History",
+      "method": {
+        "razorpay": "Online",
+        "cod": "Cash on delivery"
+      },
+      "payment": {
+        "created": "Waiting",
+        "captured": "Received",
+        "failed": "Failed",
+        "cod_pending": "To collect",
+        "cod_collected": "Collected",
+        "cod_failed": "Not collected",
+        "cod_voided": "Not due any more"
+      },
+      "openCustomer": "Customer page",
+      "defaulter": "COD defaulter",
+      "refunds": "Refunds",
+      "refundAmount": "Amount to refund (₹)",
+      "refundNote": "Reason",
+      "refundDo": "Refund",
+      "refundLeft": "Up to {amount} can be refunded.",
+      "refundRetry": "Try again",
+      "refundReason": {
+        "short_item": "Item was short",
+        "door_rejection": "Rejected at the door",
+        "complaint": "Complaint",
+        "cancellation": "Cancelled",
+        "failed_delivery": "Not delivered",
+        "late_payment": "Paid too late",
+        "goodwill": "By an admin"
+      },
+      "refundStatus": {
+        "requested": "Waiting",
+        "processing": "On its way",
+        "processed": "Refunded",
+        "failed": "Failed"
+      },
+      "short": "Mark short",
+      "shortHint": "How many could be packed? Prepaid items are refunded at once.",
+      "packedQty": "{name}: packed",
+      "shortSave": "Save short items",
+      "pack": "Mark as packed",
+      "got": "{final} of {ordered}",
+      "proof": "Proof of delivery",
+      "proofOpen": "Show signature and photo",
+      "proofHint": "Every look is recorded.",
+      "signedBy": "Signed by {name}",
+      "paper": "Signed on paper",
+      "photo": "Where it was delivered",
+      "signature": "Signature",
+      "rider": "Rider",
+      "captured": "Recorded",
+      "received": "Received",
+      "distance": "Distance from the village",
+      "metres": "{metres} m",
+      "noPosition": "The phone gave no position",
+      "review": "Please check this one",
+      "deleted": "The pictures have been deleted",
+      "map": "Open the position on a map",
+      "sentInstead": "sent in place of another item",
+      "wantsRefund": "The customer wants a refund for this item.",
+      "noSubstitutes": "Nothing similar is in stock.",
+      "substitute": "Send in place of {name}",
+      "substituteNone": "Nothing, refund it",
+      "substituteChoose": "Choose",
+      "inStock": "{count} in stock"
+    },
+    "customers": {
+      "title": "Customers",
+      "name": "Name",
+      "lastDigits": "Last 4 digits of the mobile number",
+      "empty": "No customers match",
+      "more": "Show more customers",
+      "noAddress": "No address yet",
+      "defaulter": "COD defaulter"
+    },
+    "customer": {
+      "back": "All customers",
+      "joined": "Joined {day}",
+      "mobile": "Mobile",
+      "reveal": "Show full number",
+      "addresses": "Addresses",
+      "noAddresses": "No addresses yet",
+      "orders": "Orders",
+      "cash": "Cash on delivery",
+      "allowed": "This customer may pay rice and pulses on delivery.",
+      "refused": "COD defaulter: this customer must pay everything online.",
+      "failures": "{count, plural, =0 {No COD failures} one {# COD failure} other {# COD failures}}",
+      "reason": "Reason",
+      "flag": "Flag as COD defaulter",
+      "clear": "Clear the flag",
+      "flagged": "Flagged",
+      "cleared": "Cleared",
+      "phoneOrder": "Order by phone"
+    },
+    "settings": {
+      "title": "Settings",
+      "fee": "Delivery fee",
+      "freeFrom": "Free delivery from (₹)",
+      "percent": "Fee below that (% of the items)",
+      "shop": "Shop",
+      "onlineCheckout": "Online payment is on",
+      "onlineCheckoutHint": "Turn it off when Razorpay is down. Cash orders for rice and pulses still work.",
+      "telugu": "Customers can switch to Telugu",
+      "proof": "Proof of delivery",
+      "retention": "Keep signatures and photos for (months)",
+      "mismatch": "Flag a photo taken further than (metres)",
+      "save": "Save",
+      "saved": "Saved.",
+      "schedule": "Weekly schedule",
+      "scheduleHint": "Changes apply from the next delivery. The one open now keeps its times.",
+      "cutoffDay": "Orders close on",
+      "cutoffTime": "At (India time)",
+      "deliveryDay": "Delivery day",
+      "holidays": "No delivery on",
+      "addHoliday": "Add a date",
+      "add": "Add",
+      "remove": "Remove {day}",
+      "days": {
+        "0": "Monday",
+        "1": "Tuesday",
+        "2": "Wednesday",
+        "3": "Thursday",
+        "4": "Friday",
+        "5": "Saturday",
+        "6": "Sunday"
+      }
+    },
+    "delivery": {
+      "title": "Delivery",
+      "choose": "Delivery day",
+      "none": "No delivery has closed yet. This page is for packing and sending out orders after the cutoff.",
+      "status": {
+        "scheduled": "Planned",
+        "open": "Open for orders",
+        "closed": "Being packed",
+        "dispatched": "Out for delivery",
+        "completed": "Complete"
+      },
+      "provisional": "Orders are still coming in, so these lists can change.",
+      "orders": "Orders",
+      "pickList": "Pick list",
+      "slips": "Packing slips",
+      "packAll": "Mark all {count} as packed",
+      "packHint": "Mark short items on each order first.",
+      "rounds": "Rounds",
+      "build": "Make rounds",
+      "update": "Add new orders to rounds",
+      "unassigned": "{count, plural, one {# order is in no round} other {# orders are in no round}}",
+      "route": "Route {code}",
+      "stops": "{count, plural, one {# stop} other {# stops}}",
+      "left": "{count} to go",
+      "failed": "{count} not delivered",
+      "conflict": "{count, plural, one {# stop was recorded twice} other {# stops were recorded twice}}. The first record stands. Open the manifest to see which.",
+      "rider": "Rider",
+      "chooseRider": "Choose a rider",
+      "unnamed": "Rider {mobile}",
+      "noRiders": "There are no riders yet.",
+      "dispatch": "Send out",
+      "manifest": "Manifest",
+      "batch": {
+        "planned": "Getting ready",
+        "out": "On the road",
+        "reconciled": "Counted"
+      },
+      "due": "Cash and UPI due",
+      "cash": "Cash collected",
+      "upi": "UPI collected",
+      "count": "Count the money",
+      "cashReceived": "Cash received (₹)",
+      "upiReceived": "UPI received (₹)",
+      "note": "Note (needed if it does not match)",
+      "save": "Save the count",
+      "received": "Received",
+      "variance": "Difference",
+      "sheetAdd": "Add a photo of the signed sheet",
+      "sheetShow": "{count, plural, one {Show the photo of the signed sheet} other {Show # photos of the signed sheet}}",
+      "sheetPhoto": "Signed sheet {number}"
+    },
+    "sheet": {
+      "print": "Print",
+      "back": "Back to delivery",
+      "pick": "Pick list",
+      "slips": "Packing slips",
+      "manifest": "Manifest",
+      "qty": "Quantity",
+      "item": "Item",
+      "prepaid": "PREPAID",
+      "collect": "Collect {amount}",
+      "total": "To collect on this round",
+      "defaulter": "COD DEFAULTER",
+      "receivedBy": "Received by",
+      "sign": "Signature",
+      "provisional": "NOT FINAL: orders are still coming in",
+      "empty": "Nothing to show",
+      "packed": "Packed",
+      "record": "Record from paper",
+      "recorded": "Recorded twice",
+      "stop": "Stop {number}",
+      "replacements": "Replacements to send, nothing to collect"
+    },
+    "paper": {
+      "title": "Record from the paper sheet",
+      "signed": "The customer signed the sheet"
+    },
+    "phone": {
+      "title": "Order for {name}",
+      "back": "Back to the customer",
+      "noAddress": "This customer has no address yet. They can add one in the app.",
+      "address": "Deliver to",
+      "find": "Find a product",
+      "add": "Add {name}",
+      "items": "Order",
+      "empty": "Nothing added yet",
+      "qty": "How many {name}",
+      "check": "Show the total",
+      "total": "Total with delivery",
+      "payAll": "Pay all online: {online}",
+      "paySplit": "{online} online, {cod} on delivery",
+      "payCod": "{cod} on delivery",
+      "linkHint": "The customer gets a text with a link to pay the online part.",
+      "place": "Place the order"
+    },
+    "catalog": {
+      "title": "Catalog",
+      "search": "Name or SKU",
+      "empty": "No products match",
+      "more": "Show more products",
+      "new": "New product",
+      "import": "Import a price list",
+      "off": "Not on sale",
+      "cash": "Cash on delivery by category",
+      "cashHint": "Applies to new orders. Orders already placed keep their rule.",
+      "stock": "{free} free of {stock}"
+    },
+    "product": {
+      "back": "Catalog",
+      "details": "Details",
+      "category": "Category",
+      "slug": "Short name for links, like toor-dal",
+      "nameEn": "Name in English",
+      "nameTe": "Name in Telugu",
+      "aliases": "Other names people search for, separated by commas",
+      "cod": "Cash on delivery",
+      "codFollow": "Same as its category",
+      "codYes": "Always allowed",
+      "codNo": "Never allowed",
+      "active": "On sale",
+      "photo": "Photo",
+      "changePhoto": "Choose a photo",
+      "save": "Save",
+      "create": "Create the product",
+      "packs": "Packs",
+      "pack": "Pack {sku}",
+      "sku": "SKU",
+      "packEn": "Pack in English",
+      "packTe": "Pack in Telugu",
+      "unit": "Unit",
+      "packQty": "How much is in it",
+      "mrp": "MRP (₹)",
+      "price": "Price (₹)",
+      "stock": "Stock on the shelf",
+      "reserved": "{count} of these are already ordered",
+      "newPack": "New pack",
+      "addPack": "Add the pack"
+    },
+    "import": {
+      "title": "Import a price list",
+      "back": "Catalog",
+      "hint": "A CSV file with these columns. Amounts are in rupees and stock is what is on the shelf now. Packs not in the file are left as they are.",
+      "file": "CSV file",
+      "template": "Download an empty file",
+      "errors": "Please correct these lines. Nothing has been changed.",
+      "line": "Line {line}",
+      "changes": "{count, plural, =0 {Nothing would change} one {# pack would change} other {# packs would change}}",
+      "unchanged": "{count} stay the same",
+      "new": "new",
+      "price": "Price",
+      "mrp": "MRP",
+      "stock": "Stock",
+      "apply": "Save these changes",
+      "saved": "{count, plural, one {# pack saved.} other {# packs saved.}}"
+    },
+    "complaints": {
+      "title": "Complaints",
+      "open": "To answer",
+      "closed": "Answered",
+      "empty": "Nothing here",
+      "more": "Show more",
+      "photo": "Show the photo",
+      "paid": "Paid online",
+      "cash": "Paid in cash: give the money back by hand",
+      "decision": "What will you do?",
+      "refund": "Give money back",
+      "replace": "Send a new one with the next delivery",
+      "reject": "No refund",
+      "amount": "Amount (₹)",
+      "answer": "Answer to the customer",
+      "save": "Send the answer",
+      "openOrder": "Open the order"
+    },
+    "reports": {
+      "title": "Weekly report",
+      "download": "Download for a spreadsheet",
+      "orders": "Orders",
+      "delivered": "Delivered",
+      "goods": "Goods delivered",
+      "fees": "Delivery fees",
+      "online": "Kept from online payments",
+      "cod": "Collected at the door",
+      "refunded": "Refunded",
+      "short": "Items short",
+      "complaints": "Complaints",
+      "villages": "By village",
+      "categories": "By category",
+      "failures": "{count, plural, one {# COD failure} other {# COD failures}}",
+      "orderCount": "{count, plural, one {# order} other {# orders}}",
+      "audit": "Who changed what",
+      "action": "Starts with, like refund or customer",
+      "auditEmpty": "Nothing recorded",
+      "system": "The system"
     }
   },
   "offline": {
     "page": {
       "title": "You are offline",
       "hint": "Check your connection and try again."
+    }
+  },
+  "rider": {
+    "header": {
+      "title": "Rider"
+    },
+    "round": {
+      "title": "Today's round",
+      "route": "Route {code} · {day}",
+      "none": "No round for you right now",
+      "noneHint": "Your stops appear here when the admin sends your round out.",
+      "done": "{done} of {total} done",
+      "toCollect": "To collect: {amount}",
+      "offline": "No signal. Your round is saved on this phone.",
+      "waiting": "{count, plural, one {# stop is waiting to be sent} other {# stops are waiting to be sent}}",
+      "send": "Send now",
+      "refused": "{order} was not accepted: {reason}",
+      "again": "Record it again",
+      "dismiss": "OK",
+      "logOutWait": "Wait until every stop has been sent before logging out.",
+      "unsent": "waiting to be sent"
+    },
+    "stop": {
+      "back": "All stops",
+      "call": "Call",
+      "map": "Map",
+      "defaulter": "COD defaulter",
+      "prepaid": "Prepaid. Nothing to collect.",
+      "collect": "Collect {amount}",
+      "items": "Items",
+      "rejected": "Not taken",
+      "less": "One less {name} not taken",
+      "more": "One more {name} not taken",
+      "delivered": "Delivered",
+      "failed": "Not delivered",
+      "reason": "Why not?",
+      "mode": "How did they pay?",
+      "cash": "Cash",
+      "upi": "UPI",
+      "amount": "Amount collected (₹)",
+      "shortReason": "Why less?",
+      "estimate": "The exact amount due is worked out when you save.",
+      "signer": "Who received it?",
+      "sign": "Customer's signature",
+      "clear": "Clear",
+      "photo": "Photo of where you are",
+      "takePhoto": "Take photo",
+      "retake": "Take it again",
+      "locating": "Finding your position…",
+      "located": "Position found",
+      "noLocation": "No position. Please allow location for this app. You can still save; the admin will check it.",
+      "save": "Save",
+      "saved": "Saved",
+      "status": {
+        "pending": "To do",
+        "delivered": "Delivered",
+        "partially_delivered": "Partly delivered",
+        "failed": "Not delivered"
+      }
+    }
+  },
+  "account": {
+    "page": {
+      "title": "Your account",
+      "mobile": "Mobile number",
+      "addresses": "Your addresses",
+      "policies": "Policies",
+      "delete": "Delete my account",
+      "deleteTitle": "Delete your account?",
+      "deleteHint": "Your number and addresses are removed for good. Past orders stay in our books without your name.",
+      "password": "Your password",
+      "deleteYes": "Delete for good",
+      "keep": "Keep my account",
+      "weekly": "Weekly order",
+      "weeklyOpen": "Set up or change your weekly order",
+      "runsOut": "If an item runs out"
+    }
+  },
+  "policies": {
+    "page": {
+      "draft": "Draft. The owner must check this text and fill in the parts in square brackets before the shop opens.",
+      "all": "Policies"
+    },
+    "terms": {
+      "title": "Terms of use",
+      "s1": {
+        "heading": "Who we are",
+        "text": "DiviMart is run by [registered business name], [address], Andhra Pradesh."
+      },
+      "s2": {
+        "heading": "Ordering",
+        "text": "Orders for a Sunday delivery close at the time shown in the app, normally Friday at 5 PM. Orders placed later join the next delivery."
+      },
+      "s3": {
+        "heading": "Prices",
+        "text": "Prices are in rupees and include all taxes. Delivery is free from the amount shown in your cart. Below it, the fee shown at checkout is added."
+      },
+      "s4": {
+        "heading": "Paying",
+        "text": "Everything can be paid online. Items marked Cash OK can be paid at the door instead, unless we ask you to pay online."
+      },
+      "s5": {
+        "heading": "At the door",
+        "text": "Please check your items and sign for them. You can refuse an item, and you do not pay for what you refuse."
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "s1": {
+        "heading": "What we keep",
+        "text": "Your mobile number, your delivery addresses, your orders, and the language you choose."
+      },
+      "s2": {
+        "heading": "Proof of delivery",
+        "text": "The rider takes your signature and a photo of the place of delivery, with the time and position. Only our office can see them, every look is recorded, and they are deleted after [12 months] unless a complaint is open."
+      },
+      "s3": {
+        "heading": "Why we keep it",
+        "text": "Only to take your order, deliver it, take payment, answer problems and meet tax law. We do not sell it."
+      },
+      "s4": {
+        "heading": "Who else sees it",
+        "text": "The rider sees your name, number and address for your delivery. Razorpay handles online payments and MSG91 sends text messages."
+      },
+      "s5": {
+        "heading": "Your rights",
+        "text": "Under the Digital Personal Data Protection Act 2023 you can see and correct your details in the app, and delete your account on the account page. Past orders are kept without your name for the accounts."
+      },
+      "s6": {
+        "heading": "Questions",
+        "text": "Write to our grievance officer, [name], at [email address]."
+      }
+    },
+    "refunds": {
+      "title": "Refunds and cancelling",
+      "s1": {
+        "heading": "Cancelling",
+        "text": "You can cancel an order in the app until orders for that delivery close. Everything you paid online is refunded."
+      },
+      "s2": {
+        "heading": "Items we could not send",
+        "text": "If an item is not available, you are refunded for it, or it is taken off the cash due."
+      },
+      "s3": {
+        "heading": "Items you refuse",
+        "text": "Refuse an item at the door and you are refunded for it, or do not pay for it."
+      },
+      "s4": {
+        "heading": "If we cannot deliver",
+        "text": "If nobody is home, everything you paid online is refunded, the delivery fee included."
+      },
+      "s5": {
+        "heading": "Problems after delivery",
+        "text": "Report a damaged, spoiled, wrong or missing item in the app with a photo within 24 hours of the delivery. We refund or replace it when we agree with the problem."
+      },
+      "s6": {
+        "heading": "How long it takes",
+        "text": "Refunds go to the account you paid from. Banks normally take 5 to 7 working days."
+      }
+    },
+    "delivery": {
+      "title": "Delivery",
+      "s1": {
+        "heading": "Where",
+        "text": "We deliver in the served villages of Avanigadda, Nizampatnam, Repalle and Nagayalanka. Enter your pincode to check."
+      },
+      "s2": {
+        "heading": "When",
+        "text": "Once a week, on Sunday. If a Sunday is a holiday, the app shows the next delivery day."
+      },
+      "s3": {
+        "heading": "How",
+        "text": "You get a text with the rider's number when your order leaves. Somebody must be there to receive it and sign."
+      }
+    },
+    "contact": {
+      "title": "Contact us",
+      "s1": {
+        "heading": "Call or write",
+        "text": "[Support phone number], [email address]"
+      },
+      "s2": {
+        "heading": "Address",
+        "text": "[Registered business name and address]"
+      },
+      "s3": {
+        "heading": "About an order",
+        "text": "Open the order in the app. Problems with a delivery can be reported there for 24 hours."
+      }
     }
   }
 }
