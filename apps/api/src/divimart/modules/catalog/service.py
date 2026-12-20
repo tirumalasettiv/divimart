@@ -3,7 +3,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from uuid import UUID
 
-from sqlalchemy import ColumnElement, Select, func, or_, select, tuple_, update
+from sqlalchemy import ColumnElement, Select, and_, func, or_, select, true, tuple_, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from divimart.core.errors import ApiError, NotFound
@@ -46,6 +46,8 @@ _CLOSE_ENOUGH = 0.55
 # The one place that decides whether an item may be paid for on delivery.
 _cod_eligible = func.coalesce(Product.cod_eligible_override, Category.cod_eligible)
 
+_in_stock = ProductVariant.stock_qty > ProductVariant.reserved_qty
+
 
 async def list_categories(session: AsyncSession) -> Sequence[Category]:
     return (await session.scalars(select(Category).order_by(Category.sort_order))).all()
@@ -71,11 +73,13 @@ async def list_products(
     cursor: str | None = None,
     limit: int,
 ) -> Page[ProductOut]:
-    on_sale = ProductVariant.active & (ProductVariant.product_id == Product.id)
+    # A saved link to one product still opens when it is sold out. Lists leave it out.
+    shown = and_(ProductVariant.active, true() if slug else _in_stock)
+    has_packs = select(ProductVariant.id).where(ProductVariant.product_id == Product.id, shown)
     query: Select[Product, Category, bool] = (
         select(Product, Category, _cod_eligible)
         .join(Category, Category.id == Product.category_id)
-        .where(Product.active, select(ProductVariant.id).where(on_sale).exists())
+        .where(Product.active, has_packs.exists())
         .order_by(Category.sort_order, Product.sort_order, Product.id)
         .limit(limit + 1)
     )
@@ -96,7 +100,7 @@ async def list_products(
             )
     rows = (await session.execute(query)).all()
     page = rows[:limit]
-    packs = await _variants(session, [product.id for product, _, _ in page])
+    packs = await _variants(session, [product.id for product, _, _ in page], shown)
     return Page(
         items=[
             ProductOut(
@@ -138,11 +142,11 @@ def _matches(q: str) -> ColumnElement[bool]:
 
 
 async def _variants(
-    session: AsyncSession, product_ids: Sequence[UUID]
+    session: AsyncSession, product_ids: Sequence[UUID], shown: ColumnElement[bool]
 ) -> Mapping[UUID, list[VariantOut]]:
     variants = await session.scalars(
         select(ProductVariant)
-        .where(ProductVariant.product_id.in_(product_ids), ProductVariant.active)
+        .where(ProductVariant.product_id.in_(product_ids), shown)
         .order_by(ProductVariant.price_paise)
     )
     by_product: defaultdict[UUID, list[VariantOut]] = defaultdict(list)
@@ -197,7 +201,7 @@ async def list_similar(
         .where(
             Product.category_id == wanted.category_id,
             ProductVariant.id != variant_id,
-            ProductVariant.stock_qty > ProductVariant.reserved_qty,
+            _in_stock,
         )
         .order_by(
             ProductVariant.product_id != wanted.product_id,

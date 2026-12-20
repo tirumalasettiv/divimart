@@ -97,6 +97,11 @@ export function ShopScreen({
               {t("shop.list.noMatch", { q: search.q })}
             </p>
           )}
+          {!search.isSearching && shown.length === 0 && (
+            <p role="status" className="py-8 text-lg font-semibold">
+              {t("shop.list.allSoldOut")}
+            </p>
+          )}
           <p className="mt-3.5 text-xs text-faint">{t("shop.list.cashNote")}</p>
         </div>
       </main>

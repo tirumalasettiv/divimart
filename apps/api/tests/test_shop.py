@@ -54,6 +54,62 @@ async def test_catalog_pages_follow_on_without_gaps_or_repeats(client: AsyncClie
     assert seen == [p["slug"] for p in everything]
 
 
+async def test_only_the_sold_out_pack_leaves_the_catalog(
+    client: AsyncClient, sessions: SessionFactory
+) -> None:
+    everything = (await client.get("/catalog/products?limit=100")).json()["items"]
+    [two_packs] = [p for p in everything if len(p["variants"]) == 2]
+    gone, left = two_packs["variants"]
+    await execute(
+        sessions, "UPDATE product_variant SET stock_qty = 0 WHERE id = :id", id=gone["id"]
+    )
+
+    page = (await client.get("/catalog/products?limit=100")).json()
+
+    [listed] = [p for p in page["items"] if p["slug"] == two_packs["slug"]]
+    assert [v["id"] for v in listed["variants"]] == [left["id"]]
+    assert len(page["items"]) == len(everything)
+
+
+@pytest.mark.parametrize(
+    "sell_out",
+    [
+        "UPDATE product_variant SET stock_qty = 0 WHERE sku = 'toor-dal-1kg'",
+        "UPDATE product_variant SET reserved_qty = stock_qty WHERE sku = 'toor-dal-1kg'",
+    ],
+    ids=["no stock", "all reserved"],
+)
+async def test_a_sold_out_product_is_hidden_until_it_is_back(
+    client: AsyncClient, sessions: SessionFactory, sell_out: str
+) -> None:
+    async def listed(query: str) -> bool:
+        page = (await client.get(f"/catalog/products?limit=100&{query}")).json()
+        return "toor-dal" in [p["slug"] for p in page["items"]]
+
+    places = ("", "category=pulses", "q=toor")
+    await execute(sessions, sell_out)
+    while_gone = [await listed(query) for query in places]
+    await execute(
+        sessions,
+        "UPDATE product_variant SET stock_qty = 500, reserved_qty = 0 WHERE sku = 'toor-dal-1kg'",
+    )
+
+    assert while_gone == [False, False, False]
+    assert [await listed(query) for query in places] == [True, True, True]
+
+
+async def test_the_page_of_a_sold_out_product_still_opens(
+    client: AsyncClient, sessions: SessionFactory
+) -> None:
+    """TC-CAT-11"""
+    await execute(sessions, "UPDATE product_variant SET stock_qty = 0 WHERE sku = 'toor-dal-1kg'")
+
+    response = await client.get("/catalog/products/toor-dal")
+
+    assert response.status_code == 200
+    assert [v["in_stock"] for v in response.json()["variants"]] == [False]
+
+
 async def test_a_product_can_override_its_categorys_cod_rule(
     client: AsyncClient, sessions: SessionFactory
 ) -> None:

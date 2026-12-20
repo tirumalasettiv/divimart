@@ -96,7 +96,8 @@
       "cashNote": "Cash OK: pay cash on delivery.",
       "categories": "Categories",
       "search": "Search rice, dal, vegetables",
-      "noMatch": "Nothing matches \"{q}\""
+      "noMatch": "Nothing matches \"{q}\"",
+      "allSoldOut": "Everything here is sold out this week."
     },
     "stepper": {
       "add": "Add one {name}",

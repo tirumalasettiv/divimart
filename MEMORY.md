@@ -10,6 +10,7 @@ The editable sources are the Claude Docs linked in each file under `docs/`; the 
 - Free delivery at Rs 300 and above; below that the fee is 10% of the item subtotal, fixed at checkout.
 - Failed delivery refunds everything prepaid, delivery fee included.
 - Proof of delivery on every order: customer signature plus rider photo with time and GPS.
+- Sold-out packs are left out of the shop list and search, and return when stock does. A direct product link still opens and says "Sold out".
 - English first; in-app English/Telugu switch built in Phase 1, hidden until Telugu is ready.
 
 ## Payments
