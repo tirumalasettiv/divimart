@@ -10,5 +10,7 @@ export default defineConfig({
     globals: true,
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/setup.ts"],
+    // It imports "next/server" in a way only a bundler resolves.
+    server: { deps: { inline: ["next-intl"] } },
   },
 });

@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { NetworkOnly } from "serwist";
+import { offlinePageFor } from "@/sw/offline-url";
 import { runtimeCaching } from "@/sw/runtime-caching";
 
 function ruleFor(path: string, init: { mode?: RequestMode; rsc?: boolean } = {}) {
@@ -15,6 +16,16 @@ function ruleFor(path: string, init: { mode?: RequestMode; rsc?: boolean } = {})
       matcher({ url, request, sameOrigin: true, event: {} as ExtendableEvent }),
   );
 }
+
+test.each([
+  ["/rider", "/~rider"],
+  ["/te/rider", "/te/~rider"],
+  ["/orders", "/~offline"],
+  ["/te/orders", "/~offline"],
+  ["/riders", "/~offline"],
+])("without signal, %s opens %s", (path, shell) => {
+  expect(offlinePageFor(path)).toBe(shell);
+});
 
 describe("service worker caching", () => {
   test.each([

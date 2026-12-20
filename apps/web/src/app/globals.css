@@ -1,14 +1,48 @@
 @import "tailwindcss";
 
-/* Placeholder tokens until the owner picks the final design direction. */
+/* Colours of the chosen design, D · Mix (docs/design/D-Mix.dc.html). */
 @theme {
-  --color-brand: #b3261e;
-  --color-ink: #1f1b16;
-  --color-muted: #5f574e;
-  --color-surface: #fffaf3;
+  --font-sans: "Inter Variable", "Noto Sans Telugu Variable", system-ui, sans-serif;
+
+  --color-ink: #1e1410;
+  --color-paper: #fff8ea;
+  --color-brand: #9e1f1a;
+  --color-brand-dark: #7a1512;
+  --color-blush: #fbe3df;
+  --color-mango: #ffc531;
+  --color-mango-soft: #ffe7b0;
+  --color-cream: #fff1d2;
+  --color-parchment: #f3e6cf;
+  --color-sand: #eadbc2;
+  --color-sand-soft: #f1e6d3;
+  --color-sand-dark: #d9c9b0;
+  --color-sand-deep: #c9b79c;
+  --color-muted: #5b4a40;
+  --color-faint: #6b5a4e;
+  --color-leaf: #1f5b12;
+  --color-leaf-soft: #e7f3dd;
+
+  --shadow-button: 0 8px 18px rgb(158 31 26 / 0.25);
+  --shadow-bar: 0 10px 24px rgb(30 20 16 / 0.25);
+  --shadow-nav: 0 12px 28px rgb(30 20 16 / 0.28);
 }
 
-body {
-  background: var(--color-surface);
-  color: var(--color-ink);
+@layer base {
+  body {
+    background: var(--color-sand);
+    color: var(--color-ink);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-mango);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+}
+
+@utility scroll-quiet {
+  overflow-y: auto;
+  scrollbar-width: none;
 }
